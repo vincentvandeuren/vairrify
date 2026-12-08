@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="assets/_mkdocstrings.css" rel="stylesheet" />
         <link href="stylesheets/extra.css" rel="stylesheet" />
     
       <script>
@@ -32,7 +33,11 @@
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
           <a href="." class="icon icon-home"> vAIRRify
-        </a>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
       </div>
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
@@ -47,7 +52,7 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#where-next">Where next</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#citation">Citation</a>
+    <li class="toctree-l2"><a class="reference internal" href="#citation-reproducibility">Citation &amp; reproducibility</a>
     </li>
     </ul>
                 </li>
@@ -57,49 +62,16 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="getting-started/">Getting started</a>
+                <li class="toctree-l1"><a class="reference internal" href="guide/overview/">Workflow & getting started</a>
                 </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="concepts/">Concepts</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="feature-blocks/">Feature blocks</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="germline/">Germline variation</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">The vAIRRify worflow</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="guide/overview/">Overview</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="guide/qc/">QC</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="guide/design/">Study design</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="guide/balance/">Balance over batches</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="guide/pca/">PCA</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="guide/variance/">Sources of variation</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="guide/baseline/">Baseline classifier</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="guide/within-batch/">Within-batch evaluation and SHAP</a>
-                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Walkthrough notebooks</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="walkthrough/">Overview and downloads</a>
-                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="nbs/0_ingest_data/">0. Ingest the data</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="nbs/1_sample_overlap_and_contamination/">1. Sample overlap and contamination</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="nbs/2_shortcut_learning/">2. Shortcut learning</a>
+                  <li class="toctree-l1"><a class="reference internal" href="nbs/2_shortcut_learning/">2. The vAIRRify audit</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Advanced examples</span></p>
@@ -107,6 +79,27 @@
                   <li class="toctree-l1"><a class="reference internal" href="nbs/2_shortcut_learning_bcr/">B cells (IGH)</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="nbs/2_shortcut_learning_vlasova/">Another dataset and label</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="concepts/">Concepts</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="germline/">Germline variation</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="api/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="api/repertoires/">Repertoires & features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="api/design/">Study design & analyses</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="api/plots/">Plotting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="api/stat_utils/">Statistics (stat_utils)</a>
                   </li>
               </ul>
               <ul>
@@ -141,51 +134,35 @@
 <p>Machine-learning models trained on adaptive immune receptor repertoires (AIRR-seq) can reach high
 accuracy by recognising technical variation, such as the sequencing batch, depth or library
 preparation, instead of the biology they are meant to learn: <strong>shortcut learning</strong>.</p>
-<p>vAIRRify audits a dataset for such shortcuts, before a model is trained or while its results are evaluated.</p>
-<p>It implements the analyses of the first part of <em>Disentangling Biological Signal from Technical Bias
-in Disease Diagnostics from Adaptive Immune Receptor Repertoires</em> (see <a href="#citation">Citation</a>).</p>
-<p>We show for the Mal-ID training data (Zaslavsky et al.) that:</p>
-<ul>
-<li>a random forest on simple repertoire properties
-  (such as reperertoire size, V/J gene frequency) predicted each disease
-  as well as, or better than, three published classifiers (Table 1)</li>
-<li>Those classifiers performed worse within batches than across them, a sign of shortcut learning (Fig. 4)</li>
-<li>They also transferred poorly to independent COVID-19, lupus and T1D cohorts</li>
-</ul>
+<p>vAIRRify audits an AIRR-seq dataset for technical and biological shortcuts — before a model is trained or while its results are evaluated. It works across receptor loci (e.g., TCR and BCR), arbitrary phenotype or disease labels, and multi-study or multi-batch designs.</p>
 <h2 id="what-it-checks">What it checks</h2>
 <table>
 <thead>
 <tr>
 <th>Question</th>
 <th>Analysis</th>
-<th>Manuscript</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Are the label and the (sequencing) batch tied together?</td>
-<td>repertoires per batch and label, Cramér's V, mixed- vs single-label batches</td>
-<td>Fig. S1</td>
+<td>Repertoires per batch and label, Cramér's V, mixed- vs. single-label batches</td>
 </tr>
 <tr>
 <td>What drives variation in the repertoire properties?</td>
 <td>PCA, PVCA, PERMANOVA</td>
-<td>Fig. 2</td>
 </tr>
 <tr>
 <td>Can simple repertoire properties predict the label?</td>
-<td>random-forest baseline classifier</td>
-<td>Table 1, Fig. 3A</td>
+<td>Random-forest baseline classifier</td>
 </tr>
 <tr>
 <td>Which features carry it?</td>
-<td>SHAP</td>
-<td>Fig. 3B</td>
+<td>SHAP feature attribution</td>
 </tr>
 <tr>
 <td>Does that signal hold once the batch is fixed?</td>
-<td>within-batch evaluation</td>
-<td>within-batch evaluation</td>
+<td>Within-batch evaluation</td>
 </tr>
 </tbody>
 </table>
@@ -205,16 +182,21 @@ design.within_batch(base)            # ... also within mixed-label batches?
 </code></pre>
 <h2 id="where-next">Where next</h2>
 <ul>
-<li><a href="installation/">Installation</a> and <a href="getting-started/">Getting started</a>: from clonotype files to a first audit</li>
-<li><a href="concepts/">Concepts</a>: shortcut learning, variable roles, feature blocks</li>
-<li><a href="walkthrough/">Walkthrough notebooks</a></li>
+<li><a href="installation/">Installation</a>: requirements and setup</li>
+<li><a href="guide/overview/">Workflow &amp; getting started</a>: interactive audit flowchart and walkthrough notebooks</li>
+<li><a href="concepts/">Concepts</a>: shortcut learning, variable roles, feature blocks, and sample handling</li>
+<li><a href="api/">API reference</a>: full function signatures, parameters, return types, and data formats</li>
+<li><a href="limitations/">Limitations</a>: methodological caveats</li>
 </ul>
-<h2 id="citation">Citation</h2>
+<h2 id="citation-reproducibility">Citation &amp; reproducibility</h2>
+<p>If you use vAIRRify in your work, please cite:</p>
 <p>Stadelmaier J.*, Van Deuren V.*, Greiff V., Kowarik M., Mariotti-Ferrandiz E., Minervina A. A.,
 Nahnsen S., Pogorelyy M. V., Rawat P., Sandve G. K., Semerci A., Stervbo U., Thomas P. G., Yaari G.,
 Gabernet G.§, Meysman P.§ <em>Disentangling Biological from Confounding Signals in Disease Diagnostics
-from Adaptive Immune Receptor Repertoires.</em> TODO: journal or preprint, year, DOI.
+from Adaptive Immune Receptor Repertoires.</em>
 (* shared first authors, § shared senior authors)</p>
+<p>Code to reproduce the figures and analyses in the manuscript is maintained in a separate repository:
+<a href="https://github.com/bmds-tue/airr_shortcut_learning">bmds-tue/airr_shortcut_learning</a>.</p>
 <p>vAIRRify is MIT-licensed.</p>
               
             </div>
@@ -256,6 +238,7 @@ from Adaptive Immune Receptor Repertoires.</em> TODO: journal or preprint, year,
     <script>var base_url = ".";</script>
     <script src="js/theme_extra.js"></script>
     <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
     <script>
         jQuery(function () {
             SphinxRtdTheme.Navigation.enable(true);
@@ -374,5 +357,5 @@ from Adaptive Immune Receptor Repertoires.</em> TODO: journal or preprint, year,
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-11-25 13:40:26.424646+00:00
+Build Date UTC : 2026-12-08 18:05:02.991752+00:00
 -->

@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Vincent M.L. Van Deuren" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Statistics (stat_utils) - vAIRRify</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Statistics (stat_utils)";
+        var mkdocs_page_input_path = "api/stat_utils.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> vAIRRify
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../guide/overview/">Workflow & getting started</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Walkthrough notebooks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/0_ingest_data/">0. Ingest the data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/1_sample_overlap_and_contamination/">1. Sample overlap and contamination</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning/">2. The vAIRRify audit</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Advanced examples</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning_bcr/">B cells (IGH)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning_vlasova/">Another dataset and label</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../concepts/">Concepts</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../germline/">Germline variation</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API reference</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../repertoires/">Repertoires & features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../design/">Study design & analyses</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../plots/">Plotting</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Statistics (stat_utils)</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#design-preprocessing">Design &amp; preprocessing</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.Design">Design</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.stat_utils.Design.with_X">with_X</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.prepare_design">prepare_design</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.standardize">standardize</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#metadata-associations">Metadata associations</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.cramers_v">cramers_v</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.metadata_associations">metadata_associations</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#variance-dispersion">Variance &amp; dispersion</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.permanova">permanova</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.pvca">pvca</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.PvcaResult">PvcaResult</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.dispersion">dispersion</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.DispersionResult">DispersionResult</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.variation_partitioning">variation_partitioning</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.stat_utils.VarpartResult">VarpartResult</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../limitations/">Limitations</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">vAIRRify</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">API reference</li>
+      <li class="breadcrumb-item active">Statistics (stat_utils)</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/vincentvandeuren/vairrify/edit/master/docs/api/stat_utils.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="statistics-vairrifystat_utils">Statistics (<code>vairrify.stat_utils</code>)</h1>
+<p>Lower-level statistical utilities used internally by <code>StudyDesign</code> and available for custom
+analyses.</p>
+<h2 id="design-preprocessing">Design &amp; preprocessing</h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="vairrify.stat_utils.Design" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Design</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Rows of <code>X</code> and metadata that survive missing-value handling.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>X</code></b>
+                  (<code><span title="numpy.ndarray">ndarray</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Kept feature rows, in original order.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>metadata</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The analysed columns for the kept rows. Categorical columns
+are <code>pl.String</code>, continuous ones <code>pl.Float64</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>continuous</code></b>
+                  (<code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Continuous variable names.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>categorical</code></b>
+                  (<code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Categorical variable names.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>kept</code></b>
+                  (<code><span title="numpy.ndarray">ndarray</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Boolean mask over the <em>original</em> rows.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>exclusions</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Samples lost per reason. A sample missing several things is
+counted under each, so the reasons need not sum to the total.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>strata</code></b>
+                  (<code><span title="typing.Optional">Optional</span>[<span title="numpy.ndarray">ndarray</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Integer block codes for restricted permutations (e.g. patient
+when a patient contributes several samples), or <code>None</code> for free
+permutation.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="vairrify.stat_utils.Design.with_X" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">with_X</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">with_X</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'Design'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Same samples, different features -- e.g. after :func:<code>standardize</code>.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.stat_utils.prepare_design" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">prepare_design</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">prepare_design</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">,</span> <span class="n">metadata</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">continuous</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">categorical</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">strata</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">missing</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'drop'</span><span class="p">,</span> <span class="n">missing_label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'unknown'</span><span class="p">,</span> <span class="n">na_strings</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">_NA_STRINGS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Design</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Align <code>X</code> with the analysed metadata columns under one row mask.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>X</code></b>
+                  (<code><span title="numpy.ndarray">ndarray</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Samples x features. Rows with any non-finite value are dropped.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>metadata</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>One row per row of <code>X</code>, in the same order.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>continuous</code></b>
+                  (<code><span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]</code>, default:
+                      <code>()</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Numeric variables. Null, NaN and +-inf count as missing.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>categorical</code></b>
+                  (<code><span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]</code>, default:
+                      <code>()</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Grouping variables. Any dtype; values are compared as
+strings, so integer-coded folds or batches belong here. Null and
+the strings in <code>na_strings</code> count as missing.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>strata</code></b>
+                  (<code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Optional column whose levels are permutation blocks. Samples
+are only shuffled within a block. Missing values are dropped.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>missing</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>&#39;drop&#39;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p><code>"drop"</code> removes samples with a missing categorical value;
+<code>"level"</code> keeps them as a level named <code>missing_label</code>.
+Missing continuous values are always dropped.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>missing_label</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>&#39;unknown&#39;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Level name used by <code>missing="level"</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>na_strings</code></b>
+                  (<code><span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]</code>, default:
+                      <code><span title="vairrify.stat_utils._NA_STRINGS">_NA_STRINGS</span></code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Strings treated as missing in categorical (and string-typed
+continuous) columns, matched after stripping and lower-casing.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><a class="autorefs autorefs-internal" title="Design
+
+
+  
+      dataclass
+   (vairrify.stat_utils.Design)" href="#vairrify.stat_utils.Design">Design</a></code>
+              –
+              <div class="doc-md-description">
+                <p>The kept rows, plus an account of what was dropped and why.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.stat_utils.standardize" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">standardize</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">standardize</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Centre each feature and scale it to unit (population) variance.</p>
+<p>Matches <code>sklearn.preprocessing.StandardScaler</code>: constant features become 0.</p>
+
+
+    </div>
+
+</div><h2 id="metadata-associations">Metadata associations</h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.stat_utils.cramers_v" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">cramers_v</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">cramers_v</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Bias-corrected Cramér's V (Bergsma 2013), so unrelated factors sit near 0.</p>
+<p><code>x</code> and <code>y</code> are equal-length sequences of labels; values are compared as
+strings.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.stat_utils.metadata_associations" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">metadata_associations</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">metadata_associations</span><span class="p">(</span><span class="n">design</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span> <span class="n">variables</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>How strongly each pair of metadata variables is tied, on a 0-1 scale.</p>
+<p>This is about the metadata only. When two variables are strongly tied, no
+analysis of <code>X</code> can say which of them a shared effect belongs to.</p>
+<p>Measures: bias-corrected Cramér's V (two factors), correlation ratio η
+(factor vs continuous), |Spearman ρ| (two continuous). They share a 0-1
+range but are different statistics; compare within a measure.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="polars.DataFrame">DataFrame</span></code>
+              –
+              <div class="doc-md-description">
+                <p>Long frame with both orders of every pair and the diagonal (<code>1.0</code>):</p>
+              </div>
+            </li>
+            <li>
+                  <code><span title="polars.DataFrame">DataFrame</span></code>
+              –
+              <div class="doc-md-description">
+                <p><code>var_a</code>, <code>var_b</code>, <code>measure</code>, <code>value</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div><h2 id="variance-dispersion">Variance &amp; dispersion</h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.stat_utils.permanova" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">permanova</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">permanova</span><span class="p">(</span><span class="n">design</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">terms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="n">Distance</span> <span class="o">=</span> <span class="s1">'euclidean'</span><span class="p">,</span> <span class="n">permutations</span><span class="p">:</span> <span class="n">Permutations</span> <span class="o">=</span> <span class="mi">999</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>PERMANOVA (<code>vegan::adonis2</code>) of the design's variables, read four ways.</p>
+<p><code>test</code> says which question a row answers:</p>
+<ul>
+<li><code>alone</code>: the variable as the only predictor. Large here but small
+  under <code>marginal</code> means its effect is shared with other variables.</li>
+<li><code>sequential</code>: added after the variables before it in <code>terms</code>
+  (<code>adonis2(by = "terms")</code>). Order matters whenever variables overlap.</li>
+<li><code>marginal</code>: added last, after all the others
+  (<code>adonis2(by = "margin")</code>). What it explains <em>beyond</em> everything else.</li>
+<li><code>model</code>: all variables together (<code>adonis2(by = NULL)</code>), plus the
+  <code>residual</code> row.</li>
+</ul>
+<p>Permutations shuffle whole samples (within strata if the design has them)
+and are shared by all rows, as in vegan. Like vegan, this tests location
+only under equal spread: groups that differ in spread (:func:<code>dispersion</code>)
+can produce a significant result too, especially with unequal group sizes.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>design</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="Design
+
+
+  
+      dataclass
+   (vairrify.stat_utils.Design)" href="#vairrify.stat_utils.Design">Design</a></code>)
+              –
+              <div class="doc-md-description">
+                <p>From :func:<code>prepare_design</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>terms</code></b>
+                  (<code><span title="typing.Optional">Optional</span>[<span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]]</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Variables in sequential order. Defaults to continuous then
+categorical, as given to :func:<code>prepare_design</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>distance</code></b>
+                  (<code><span title="vairrify.stat_utils.Distance">Distance</span></code>, default:
+                      <code>&#39;euclidean&#39;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p><code>"euclidean"</code> (on <code>design.X</code> as given) or any
+<code>scipy.spatial.distance.pdist</code> metric.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>permutations</code></b>
+                  (<code><span title="vairrify.stat_utils.Permutations">Permutations</span></code>, default:
+                      <code>999</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Number of permutations, or an explicit <code>(n_perm, n)</code>
+matrix of 0-based row indices.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>seed</code></b>
+                  (<code><span title="typing.Optional">Optional</span>[<span title="int">int</span>]</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>For the permutations.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="polars.DataFrame">DataFrame</span></code>
+              –
+              <div class="doc-md-description">
+                <p><code>test</code>, <code>term</code>, <code>df</code>, <code>sum_sq</code>, <code>r2</code> (of the total sum of</p>
+              </div>
+            </li>
+            <li>
+                  <code><span title="polars.DataFrame">DataFrame</span></code>
+              –
+              <div class="doc-md-description">
+                <p>squares), <code>pseudo_F</code>, <code>p_value</code>, <code>n</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.stat_utils.pvca" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pvca</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">pvca</span><span class="p">(</span><span class="n">design</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">factors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">,</span> <span class="n">interactions</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PvcaResult</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Principal variance component analysis (<code>pvca::pvcaBatchAssess</code>).</p>
+<p>Follows the Bioconductor implementation step by step, except that it does
+not run <code>vsn2()</code> first -- <code>design.X</code> is used as given:</p>
+<ol>
+<li>Centre each feature across samples, then take the eigenvectors of the
+   sample x sample correlation matrix.</li>
+<li>Keep the fewest PCs whose cumulative eigenvalue share exceeds
+   <code>threshold</code> (at least 3).</li>
+<li>Per PC, fit <code>eigenvector ~ (1|f1) + (1|f2) + ... + (1|f1:f2) + ...</code> by
+   REML: every factor and every pairwise interaction a random intercept.
+   Unlike pvca, an interaction that groups the samples exactly like an
+   earlier effect (one factor nested in the other) is left out.</li>
+<li>Turn each PC's variance components into shares, weight by the PC's
+   eigenvalue share, and average.</li>
+</ol>
+<p>Every factor is a random effect, so only categorical variables are allowed.
+(The R code would silently treat a continuous variable as one group per
+distinct value.)</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>design</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="Design
+
+
+  
+      dataclass
+   (vairrify.stat_utils.Design)" href="#vairrify.stat_utils.Design">Design</a></code>)
+              –
+              <div class="doc-md-description">
+                <p>From :func:<code>prepare_design</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>factors</code></b>
+                  (<code><span title="typing.Optional">Optional</span>[<span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]]</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Categorical variables; defaults to all of them.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>threshold</code></b>
+                  (<code><span title="float">float</span></code>, default:
+                      <code>0.6</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Cumulative eigenvalue share the modelled PCs must cover.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>interactions</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Include all pairwise interactions, as pvca always does.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="vairrify.stat_utils.PvcaResult" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">PvcaResult</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Principal variance component analysis.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>summary</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p><code>effect</code>, <code>proportion</code>: eigenvalue-weighted average of
+each effect's share of variance over the modelled PCs. Sums to 1.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>per_pc</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p><code>pc</code>, <code>eigen_proportion</code>, <code>effect</code>, <code>variance</code>,
+<code>proportion</code> (share within that PC).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>n_pcs</code></b>
+                  (<code><span title="int">int</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Number of PCs modelled.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.stat_utils.dispersion" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">dispersion</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">dispersion</span><span class="p">(</span><span class="n">design</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">variables</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="n">Distance</span> <span class="o">=</span> <span class="s1">'euclidean'</span><span class="p">,</span> <span class="n">centre</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'median'</span><span class="p">,</span> <span class="n">permutations</span><span class="p">:</span> <span class="n">Permutations</span> <span class="o">=</span> <span class="mi">999</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DispersionResult</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Do groups differ in spread? (<code>vegan::betadisper</code> + <code>permutest</code>).</p>
+<p>Each sample's distance to its group's centre, then a one-way ANOVA of
+those distances across groups, with a permutation p-value from shuffled
+ANOVA residuals. A significant result means some groups are more
+scattered (e.g. noisier samples), which is a different finding from the
+shift in location PERMANOVA is designed to detect -- and one that can
+leak into a PERMANOVA result.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>design</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="Design
+
+
+  
+      dataclass
+   (vairrify.stat_utils.Design)" href="#vairrify.stat_utils.Design">Design</a></code>)
+              –
+              <div class="doc-md-description">
+                <p>From :func:<code>prepare_design</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>variables</code></b>
+                  (<code><span title="typing.Optional">Optional</span>[<span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]]</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Categorical variables to test; defaults to all of them.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>distance</code></b>
+                  (<code><span title="vairrify.stat_utils.Distance">Distance</span></code>, default:
+                      <code>&#39;euclidean&#39;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>As in :func:<code>permanova</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>centre</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>&#39;median&#39;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p><code>"median"</code> (spatial median, vegan's default) or <code>"centroid"</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>permutations</code></b>
+                  (<code><span title="vairrify.stat_utils.Permutations">Permutations</span></code>, default:
+                      <code>999</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>As in :func:<code>permanova</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>seed</code></b>
+                  (<code><span title="typing.Optional">Optional</span>[<span title="int">int</span>]</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>For the permutations.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="vairrify.stat_utils.DispersionResult" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">DispersionResult</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Spread of each group around its own centre.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>tests</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Per variable, does mean distance-to-centre differ between groups:
+<code>variable</code>, <code>centre</code>, <code>n_groups</code>, <code>df_groups</code>,
+<code>df_residual</code>, <code>F</code>, <code>p_value</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>groups</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p><code>variable</code>, <code>level</code>, <code>n</code>, <code>mean_distance</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>distances</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Per sample and variable: <code>sample</code> (row in the design),
+<code>variable</code>, <code>level</code>, <code>distance</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.stat_utils.variation_partitioning" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">variation_partitioning</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">variation_partitioning</span><span class="p">(</span><span class="n">design</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span> <span class="n">sets</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="o">*</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="n">Distance</span> <span class="o">=</span> <span class="s1">'euclidean'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VarpartResult</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Split explained variation into parts unique to, and shared between, sets.</p>
+<p>Fits the (distance-based) redundancy analysis of every union of sets,
+adjusts each R² for its degrees of freedom, and solves the Venn diagram
+by inclusion-exclusion. For two sets A and B: <code>A only = R²(A+B) - R²(B)</code>,
+<code>A &amp; B = R²(A) + R²(B) - R²(A+B)</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>design</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="Design
+
+
+  
+      dataclass
+   (vairrify.stat_utils.Design)" href="#vairrify.stat_utils.Design">Design</a></code>)
+              –
+              <div class="doc-md-description">
+                <p>From :func:<code>prepare_design</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>sets</code></b>
+                  (<code><span title="typing.Mapping">Mapping</span>[<span title="str">str</span>, <span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Name -&gt; variables, e.g. <code>{"study": ["study_name"],
+"biology": ["disease", "age"]}</code>. 2-4 sets, no shared variables.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>distance</code></b>
+                  (<code><span title="vairrify.stat_utils.Distance">Distance</span></code>, default:
+                      <code>&#39;euclidean&#39;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>As in :func:<code>permanova</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="vairrify.stat_utils.VarpartResult" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">VarpartResult</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Unique and shared variation of 2-4 sets of variables (<code>vegan::varpart</code>).</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>fractions</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Venn-diagram regions as adjusted R²: <code>fraction</code> (e.g.
+<code>"study only"</code>, <code>"study &amp; disease"</code>, <code>"residual"</code>),
+<code>sets</code> (list), <code>n_sets</code>, <code>adj_r2</code>. Shared fractions are
+not tests, can be slightly negative, and are where confounded
+variables put their common effect.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>models</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The regressions they come from: <code>sets</code>, <code>label</code>, <code>df</code>,
+<code>r2</code>, <code>adj_r2</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../plots/" class="btn btn-neutral float-left" title="Plotting"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../limitations/" class="btn btn-neutral float-right" title="Limitations">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/vincentvandeuren/vairrify" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../plots/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../limitations/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+<script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

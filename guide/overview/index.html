@@ -5,15 +5,16 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Vincent M.L. Van Deuren" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>Overview - vAIRRify</title>
+    <title>Workflow & getting started - vAIRRify</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
         <link href="../../stylesheets/extra.css" rel="stylesheet" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Overview";
+        var mkdocs_page_name = "Workflow \u0026 getting started";
         var mkdocs_page_input_path = "guide/overview.md";
         var mkdocs_page_url = null;
       </script>
@@ -32,7 +33,11 @@
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
           <a href="../.." class="icon icon-home"> vAIRRify
-        </a>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
       </div>
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
@@ -44,52 +49,25 @@
                 <li class="toctree-l1"><a class="reference internal" href="../../installation/">Installation</a>
                 </li>
               </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../../getting-started/">Getting started</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../../concepts/">Concepts</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../../feature-blocks/">Feature blocks</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../../germline/">Germline variation</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">The vAIRRify worflow</span></p>
               <ul class="current">
-                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Overview</a>
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Workflow & getting started</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#walkthrough-notebooks">Walkthrough notebooks</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#advanced-examples">Advanced examples</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#running-a-notebook-locally">Running a notebook locally</a>
+    </li>
     </ul>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../qc/">QC</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../design/">Study design</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../balance/">Balance over batches</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../pca/">PCA</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../variance/">Sources of variation</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../baseline/">Baseline classifier</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../within-batch/">Within-batch evaluation and SHAP</a>
-                  </li>
+                </li>
               </ul>
               <p class="caption"><span class="caption-text">Walkthrough notebooks</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../../walkthrough/">Overview and downloads</a>
-                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../nbs/0_ingest_data/">0. Ingest the data</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../nbs/1_sample_overlap_and_contamination/">1. Sample overlap and contamination</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning/">2. Shortcut learning</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning/">2. The vAIRRify audit</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Advanced examples</span></p>
@@ -97,6 +75,27 @@
                   <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning_bcr/">B cells (IGH)</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning_vlasova/">Another dataset and label</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../concepts/">Concepts</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../germline/">Germline variation</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../api/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../api/repertoires/">Repertoires & features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../api/design/">Study design & analyses</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../api/plots/">Plotting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../api/stat_utils/">Statistics (stat_utils)</a>
                   </li>
               </ul>
               <ul>
@@ -117,8 +116,7 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
-          <li class="breadcrumb-item">The vAIRRify worflow</li>
-      <li class="breadcrumb-item active">Overview</li>
+      <li class="breadcrumb-item active">Workflow & getting started</li>
     <li class="wy-breadcrumbs-aside">
           <a href="https://github.com/vincentvandeuren/vairrify/edit/master/docs/guide/overview.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
@@ -128,8 +126,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="overview">Overview</h1>
-<p>A vAIRRify audit follows three stages: <strong>prepare the data</strong>, <strong>define the study design</strong>, and run <strong>unsupervised</strong> and <strong>supervised</strong> confounder analyses on the locked sample set. Click any box in the diagram to jump to its explanation.</p>
+                <h1 id="workflow-getting-started">Workflow &amp; getting started</h1>
+<p>A vAIRRify audit follows three stages: <strong>1. Prepare data</strong>, <strong>2. Define study design</strong>, and <strong>3. Run unsupervised and supervised confounder analyses</strong> on the locked sample set.</p>
+<p>Click any box in the flowchart below to jump straight to the corresponding section and plots in the walkthrough notebooks.</p>
 <div class="vairrify-workflow">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 1032" style="width: 100%; height: auto; display: block;" role="img" aria-label="vAIRRify step-by-step workflow">
   <defs>
@@ -179,20 +178,20 @@
   <rect class="vf-bg" x="0" y="0" width="680" height="1032" />
   <rect class="vf-group-prep" x="25" y="16" width="630" height="240" />
   <text class="vf-font vf-group-label" x="41" y="37">1. Prepare data</text>
-  <a href="../../getting-started/">
+  <a href="../../nbs/0_ingest_data/#1-data-ingestion">
     <rect class="vf-node" x="41" y="50" width="186" height="78" />
     <text class="vf-font vf-title" x="134" y="72" text-anchor="middle">Ingest</text>
     <text class="vf-mono vf-code" x="134" y="90" text-anchor="middle">tcrio · DatasetIngester</text>
     <text class="vf-font vf-sub" x="134" y="106" text-anchor="middle">standardise &amp; filter</text>
     <text class="vf-font vf-sub" x="134" y="120" text-anchor="middle">clonotype tables</text>
   </a>
-  <a href="../../getting-started/">
+  <a href="../../nbs/0_ingest_data/#2-adding-metadata">
     <rect class="vf-node" x="247" y="50" width="186" height="78" />
     <text class="vf-font vf-title" x="340" y="74" text-anchor="middle">Add metadata</text>
     <text class="vf-mono vf-code" x="340" y="94" text-anchor="middle">patient &amp; repertoire</text>
     <text class="vf-font vf-sub" x="340" y="113" text-anchor="middle">overview() · with_metadata()</text>
   </a>
-  <a href="../../getting-started/">
+  <a href="../../nbs/2_shortcut_learning/#0-setup-and-data-loading">
     <rect class="vf-node" x="453" y="50" width="186" height="78" />
     <text class="vf-font vf-title" x="546" y="74" text-anchor="middle">Select locus</text>
     <text class="vf-mono vf-code" x="546" y="94" text-anchor="middle">TRA · TRB · IGH · ...</text>
@@ -201,7 +200,7 @@
   <line class="vf-arrow" x1="227" y1="89" x2="243" y2="89" marker-end="url(#vf-ah-gray)" />
   <line class="vf-arrow" x1="433" y1="89" x2="449" y2="89" marker-end="url(#vf-ah-gray)" />
   <path class="vf-arrow" d="M 546 128 L 546 144 L 134 144 L 134 156" marker-end="url(#vf-ah-gray)" />
-  <a href="../../getting-started/">
+  <a href="../../nbs/1_sample_overlap_and_contamination/">
     <rect class="vf-node-opt" x="41" y="160" width="186" height="80" />
     <rect class="vf-badge-opt" x="155" y="152" width="60" height="16" />
     <text class="vf-font vf-badge-opt-text" x="185" y="164" text-anchor="middle">optional</text>
@@ -209,14 +208,14 @@
     <text class="vf-mono vf-code" x="134" y="205" text-anchor="middle">OverlapAnalyzer</text>
     <text class="vf-font vf-sub" x="134" y="224" text-anchor="middle">sample contamination</text>
   </a>
-  <a href="../../feature-blocks/">
+  <a href="../../nbs/2_shortcut_learning/#1-select-features">
     <rect class="vf-node" x="247" y="160" width="186" height="80" />
     <text class="vf-font vf-title" x="340" y="180" text-anchor="middle">Compute repertoire</text>
     <text class="vf-font vf-title" x="340" y="196" text-anchor="middle">properties</text>
     <text class="vf-mono vf-code" x="340" y="213" text-anchor="middle">reps = vf.load(...)</text>
     <text class="vf-font vf-sub" x="340" y="229" text-anchor="middle">V/J, VJ bias, VDJ, depth, HLA</text>
   </a>
-  <a href="../qc/">
+  <a href="../../nbs/2_shortcut_learning/#3-qc-repertoires-that-shouldnt-be-analysed">
     <rect class="vf-node" x="453" y="160" width="186" height="80" />
     <text class="vf-font vf-title" x="546" y="182" text-anchor="middle">Quality control (QC)</text>
     <text class="vf-mono vf-code" x="546" y="200" text-anchor="middle">qc = reps.qc()</text>
@@ -229,7 +228,7 @@
   <text class="vf-mono vf-edge-label" x="366" y="278">exclude=qc.failed</text>
   <rect class="vf-group-design" x="25" y="293" width="630" height="176" />
   <text class="vf-font vf-group-label vf-group-label-design" x="41" y="314">2. Define study design</text>
-  <a href="../design/">
+  <a href="../../nbs/2_shortcut_learning/#4-design-assign-variables-and-covariates">
     <rect class="vf-node-design" x="41" y="327" width="598" height="128" />
     <text class="vf-mono vf-code-sm" x="340" y="347" text-anchor="middle">design = reps.design(label=..., batch=..., other_technical=[...], covariates=[...], controls=[...])</text>
     <rect class="vf-role-pill" x="55" y="358" width="180" height="34" />
@@ -255,21 +254,21 @@
   <polygon class="vf-stage-arrow" points="333,473 347,473 347,487 358,487 340,502 322,487 333,487" />
   <rect class="vf-group-unsup" x="25" y="506" width="630" height="148" />
   <text class="vf-font vf-group-label vf-group-label-unsup" x="41" y="527">3a. Unsupervised confounder analysis</text>
-  <a href="../balance/">
+  <a href="../../nbs/2_shortcut_learning/#5-is-the-label-balanced-over-batches">
     <rect class="vf-node-unsup" x="41" y="540" width="190" height="98" />
     <text class="vf-font vf-title" x="136" y="564" text-anchor="middle">Balance over batches</text>
     <text class="vf-mono vf-code" x="136" y="584" text-anchor="middle">design.balance()</text>
     <text class="vf-font vf-sub" x="136" y="606" text-anchor="middle">Cramér's V · single- vs.</text>
     <text class="vf-font vf-sub" x="136" y="622" text-anchor="middle">mixed-label batches</text>
   </a>
-  <a href="../pca/">
+  <a href="../../nbs/2_shortcut_learning/#6-pca">
     <rect class="vf-node-unsup" x="245" y="540" width="190" height="98" />
     <text class="vf-font vf-title" x="340" y="564" text-anchor="middle">PCA &amp; loadings</text>
     <text class="vf-mono vf-code" x="340" y="584" text-anchor="middle">design.pca()</text>
     <text class="vf-font vf-sub" x="340" y="606" text-anchor="middle">Batch vs. label clusters ·</text>
     <text class="vf-font vf-sub" x="340" y="622" text-anchor="middle">block shares · germline V</text>
   </a>
-  <a href="../variance/">
+  <a href="../../nbs/2_shortcut_learning/#7-sources-of-variation">
     <rect class="vf-node-unsup" x="449" y="540" width="190" height="98" />
     <text class="vf-font vf-title" x="544" y="564" text-anchor="middle">Sources of variation</text>
     <text class="vf-mono vf-code" x="544" y="584" text-anchor="middle">design.variance()</text>
@@ -279,7 +278,7 @@
   <polygon class="vf-stage-arrow" points="333,658 347,658 347,672 358,672 340,687 322,672 333,672" />
   <rect class="vf-group-sup" x="25" y="691" width="630" height="270" />
   <text class="vf-font vf-group-label vf-group-label-sup" x="41" y="712">3b. Supervised confounder analysis</text>
-  <a href="../baseline/">
+  <a href="../../nbs/2_shortcut_learning/#8-baseline-classifier-can-the-features-predict-the-label">
     <rect class="vf-node-sup" x="41" y="725" width="598" height="86" />
     <text class="vf-font vf-title" x="340" y="749" text-anchor="middle">Classification based on general repertoire properties</text>
     <text class="vf-mono vf-code" x="340" y="768" text-anchor="middle">base = design.baseline()</text>
@@ -290,14 +289,14 @@
   <path class="vf-arrow-sup" d="M 340 833 L 495 833 L 495 851" marker-end="url(#vf-ah-orange)" />
   <rect class="vf-edge-label-bg-sup" x="346" y="814" width="34" height="16" />
   <text class="vf-mono vf-edge-label" x="363" y="826" text-anchor="middle">base</text>
-  <a href="../within-batch/">
+  <a href="../../nbs/2_shortcut_learning/#9-within-batch-evaluation-does-it-hold-once-the-batch-is-fixed">
     <rect class="vf-node-sup" x="41" y="855" width="288" height="90" />
     <text class="vf-font vf-title" x="185" y="879" text-anchor="middle">Within-batch evaluation</text>
     <text class="vf-mono vf-code" x="185" y="898" text-anchor="middle">design.within_batch(base)</text>
     <text class="vf-font vf-sub" x="185" y="918" text-anchor="middle">Does baseline AUC hold inside</text>
     <text class="vf-font vf-sub" x="185" y="933" text-anchor="middle">mixed-label batches?</text>
   </a>
-  <a href="../within-batch/">
+  <a href="../../nbs/2_shortcut_learning/#10-interpretability-driving-features-of-the-baseline-model">
     <rect class="vf-node-sup" x="351" y="855" width="288" height="90" />
     <text class="vf-font vf-title" x="495" y="879" text-anchor="middle">Feature attribution (SHAP)</text>
     <text class="vf-mono vf-code" x="495" y="898" text-anchor="middle">design.shap(base)</text>
@@ -305,15 +304,81 @@
     <text class="vf-font vf-sub" x="495" y="933" text-anchor="middle">batch-coloured beeswarms</text>
   </a>
   <rect class="vf-node-footer" x="25" y="975" width="630" height="42" />
-  <text class="vf-font vf-sub" x="340" y="1000" text-anchor="middle">Every step returns a table and plot (<tspan class="vf-mono vf-code">vf.plots.*</tspan>) and exports via <tspan class="vf-mono vf-code">vf.save(...)</tspan>. Click any box for its guide.</text>
+  <text class="vf-font vf-sub" x="340" y="1000" text-anchor="middle">Every step returns a table and plot (<tspan class="vf-mono vf-code">vf.plots.*</tspan>) and exports via <tspan class="vf-mono vf-code">vf.save(...)</tspan>. Click any box to jump to its notebook section.</text>
 </svg>
 </div>
+
+<h2 id="walkthrough-notebooks">Walkthrough notebooks</h2>
+<p>Read each notebook here with its rendered outputs and plots, or download it to run on your own data.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Notebook</th>
+<th>Download</th>
+<th>What it does</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stage 1</strong></td>
+<td><a href="../../nbs/0_ingest_data/">0. Ingest the data</a></td>
+<td><a download="0_ingest_data.ipynb" href="../../download/0_ingest_data.ipynb">⬇ .ipynb</a></td>
+<td>Standardise and filter clonotype tables and attach patient/repertoire metadata</td>
+<td>Clonotype tables (AIRR, MiXCR, Adaptive, 10x, …), metadata</td>
+</tr>
+<tr>
+<td><strong>Stage 1 (optional)</strong></td>
+<td><a href="../../nbs/1_sample_overlap_and_contamination/">1. Sample overlap and contamination</a></td>
+<td><a download="1_sample_overlap_and_contamination.ipynb" href="../../download/1_sample_overlap_and_contamination.ipynb">⬇ .ipynb</a></td>
+<td>Detect shared top clonotypes across repertoires to flag possible sample swaps or contamination</td>
+<td>An ingested dataset</td>
+</tr>
+<tr>
+<td><strong>Stages 1–3</strong></td>
+<td><a href="../../nbs/2_shortcut_learning/">2. The vAIRRify audit</a></td>
+<td><a download="2_shortcut_learning.ipynb" href="../../download/2_shortcut_learning.ipynb">⬇ .ipynb</a></td>
+<td>Full audit: feature loading, QC, study design, balance, PCA, variance, baseline classifier, within-batch evaluation, SHAP, and <code>vf.save(...)</code></td>
+<td>An ingested dataset</td>
+</tr>
+</tbody>
+</table>
+<h2 id="advanced-examples">Advanced examples</h2>
+<p>The Stage 1–3 audit applied to other loci, datasets, labels, and feature combinations:</p>
+<table>
+<thead>
+<tr>
+<th>Notebook</th>
+<th>Download</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../nbs/2_shortcut_learning_bcr/">B cells (IGH)</a></td>
+<td><a download="2_shortcut_learning_bcr.ipynb" href="../../download/2_shortcut_learning_bcr.ipynb">⬇ .ipynb</a></td>
+<td>B-cell heavy chain (<code>IGH</code>) instead of <code>TRB</code>, using V and J genes</td>
+</tr>
+<tr>
+<td><a href="../../nbs/2_shortcut_learning_vlasova/">Another dataset and label</a></td>
+<td><a download="2_shortcut_learning_vlasova.ipynb" href="../../download/2_shortcut_learning_vlasova.ipynb">⬇ .ipynb</a></td>
+<td><code>vlasova_2026</code> dataset with COVID status as the label and V genes, J genes, and depth combined</td>
+</tr>
+</tbody>
+</table>
+<h2 id="running-a-notebook-locally">Running a notebook locally</h2>
+<ol>
+<li>Install vAIRRify (see <a href="../../installation/">Installation</a>) and JupyterLab (<code>pip install jupyterlab</code>).</li>
+<li>Download a notebook above and open it with <code>jupyter lab</code>.</li>
+<li>Point the data path to your own dataset and adjust the locus, feature blocks, and design variables.</li>
+</ol>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../../germline/" class="btn btn-neutral float-left" title="Germline variation"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../qc/" class="btn btn-neutral float-right" title="QC">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../../installation/" class="btn btn-neutral float-left" title="Installation"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../nbs/0_ingest_data/" class="btn btn-neutral float-right" title="0. Ingest the data">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -340,10 +405,10 @@
         </span>
     
     
-      <span><a href="../../germline/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../../installation/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../qc/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../../nbs/0_ingest_data/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>
@@ -351,6 +416,7 @@
     <script>var base_url = "../..";</script>
     <script src="../../js/theme_extra.js"></script>
     <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
     <script>
         jQuery(function () {
             SphinxRtdTheme.Navigation.enable(true);

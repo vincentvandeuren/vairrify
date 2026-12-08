@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
         <link href="../stylesheets/extra.css" rel="stylesheet" />
     
       <script>
@@ -32,7 +33,11 @@
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
           <a href=".." class="icon icon-home"> vAIRRify
-        </a>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
       </div>
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
@@ -45,49 +50,16 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../getting-started/">Getting started</a>
+                <li class="toctree-l1"><a class="reference internal" href="../guide/overview/">Workflow & getting started</a>
                 </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../concepts/">Concepts</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../feature-blocks/">Feature blocks</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../germline/">Germline variation</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">The vAIRRify worflow</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/overview/">Overview</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/qc/">QC</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/design/">Study design</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/balance/">Balance over batches</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/pca/">PCA</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/variance/">Sources of variation</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/baseline/">Baseline classifier</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/within-batch/">Within-batch evaluation and SHAP</a>
-                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Walkthrough notebooks</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../walkthrough/">Overview and downloads</a>
-                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../nbs/0_ingest_data/">0. Ingest the data</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../nbs/1_sample_overlap_and_contamination/">1. Sample overlap and contamination</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning/">2. Shortcut learning</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning/">2. The vAIRRify audit</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Advanced examples</span></p>
@@ -97,11 +69,30 @@
                   <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning_vlasova/">Another dataset and label</a>
                   </li>
               </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../concepts/">Concepts</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../germline/">Germline variation</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/repertoires/">Repertoires & features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/design/">Study design & analyses</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/plots/">Plotting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/stat_utils/">Statistics (stat_utils)</a>
+                  </li>
+              </ul>
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Limitations</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#limitations-the-manuscript-discusses">Limitations the manuscript discusses</a>
-    </li>
     </ul>
                 </li>
               </ul>
@@ -131,37 +122,35 @@
               
                 <h1 id="limitations">Limitations</h1>
 <ul>
-<li><strong>Repeated measures</strong>: a patient's repertoires all stay. The baseline's random folds keep them
-  together, but PERMANOVA's permutations treat them as independent. TODO: restricted permutations.</li>
-<li><strong>Labels</strong>: one categorical label per design. Multi-class labels are predicted one class against
-  the rest; continuous labels aren't supported (bin them with <code>with_metadata</code>).</li>
-<li><strong>Mixed-label batches</strong>: the within-batch evaluation needs batches holding both a class and the
-  rest. Merged datasets often have few.</li>
-<li><strong>Extrapolated depth</strong>: clonotypes at depths beyond a repertoire's own reads come from tcrio's
-  extrapolation, not from measured data</li>
-<li><strong>Loci</strong>: V/J gene usage and HLA inference are TRB-only in tcrio for now</li>
-<li><strong>HLA</strong>: inferred from the repertoire, so the scores may carry dataset biases themselves</li>
-<li><strong>Technical vs biological</strong>: some V genes vary for germline reasons (see
-  <a href="../germline/">Germline variation</a>); a predictive feature isn't technical by definition</li>
-</ul>
-<h2 id="limitations-the-manuscript-discusses">Limitations the manuscript discusses</h2>
-<ul>
-<li>Treating broad repertoire differences between diseases (e.g. V-gene usage) as technical is an
-  assumption: they can carry disease signal too, e.g. TRBV9+ T cells likely underlie ankylosing spondylitis</li>
-<li>Some features labelled technical may be biological bystanders, such as HLA associations of a
-  disease; such features should still predict within batches</li>
-<li>Inferred HLA scores come from a model trained on another dataset; they may reflect dataset biases,
-  and repertoire properties besides HLA</li>
-<li>DNA- and RNA-based protocols sample different molecules, so a failure to transfer between them can be
-  biological as well as technical</li>
-<li>Independent cohorts differ in depth and patient characteristics (e.g. mild vs hospitalised COVID-19),
-  which complicates any transfer</li>
+<li><strong>Repeated measures:</strong> All repertoires from a patient are retained. The baseline classifier's
+  random cross-validation folds keep a patient's repertoires together, but PERMANOVA permutations
+  treat repertoires as independent.</li>
+<li><strong>Labels:</strong> Each <code>StudyDesign</code> audits one categorical label. Multi-class labels are evaluated
+  one-versus-rest; continuous labels are not supported directly (bin them with
+  <code>reps.with_metadata(...)</code>).</li>
+<li><strong>Mixed-label batches:</strong> Within-batch evaluation requires batches that contain both a class and
+  the rest (at least <code>min_group_class_size</code> of each). Merged datasets with single-label studies often
+  have few such batches.</li>
+<li><strong>Extrapolated depth:</strong> Expected clonotype counts at sequencing depths above a repertoire's own
+  read count come from <code>tcrio</code>'s rarefaction extrapolation rather than direct measurement.</li>
+<li><strong>Loci:</strong> HLA inference (<code>HLA</code> block) is currently TRB-only; gene-usage and VDJ feature blocks
+  support the loci available in <code>tcrio</code> (e.g., TRB, IGH).</li>
+<li><strong>Inferred HLA scores:</strong> HLA carriage is inferred from the repertoire by an external model and may
+  itself reflect dataset-specific biases or other repertoire properties besides HLA genotype.</li>
+<li><strong>Technical vs. biological interpretation:</strong> Treating broad repertoire differences (such as
+  V-gene usage) as technical is an assumption — they can also carry genuine disease signal (for
+  example, disease-associated V-gene expansions) or biological bystander effects (such as
+  HLA-associated risk alleles, which should still predict within batches). Some V genes also vary
+  for germline reasons (see <a href="../germline/">Germline variation</a>).</li>
+<li><strong>Protocol differences:</strong> DNA- and RNA-based protocols sample different underlying molecules, so
+  differences or poor transfer between them can reflect biological as well as technical variation,
+  and independent cohorts may differ in depth or clinical severity.</li>
 </ul>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../nbs/2_shortcut_learning_vlasova/" class="btn btn-neutral float-left" title="Another dataset and label"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../api/stat_utils/" class="btn btn-neutral float-left" title="Statistics (stat_utils)"><span class="icon icon-circle-arrow-left"></span> Previous</a>
     </div>
 
   <hr/>
@@ -188,7 +177,7 @@
         </span>
     
     
-      <span><a href="../nbs/2_shortcut_learning_vlasova/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../api/stat_utils/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
   </span>
@@ -197,6 +186,7 @@
     <script>var base_url = "..";</script>
     <script src="../js/theme_extra.js"></script>
     <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
     <script>
         jQuery(function () {
             SphinxRtdTheme.Navigation.enable(true);

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Vincent M.L. Van Deuren" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Overview - vAIRRify</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Overview";
+        var mkdocs_page_input_path = "api/index.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> vAIRRify
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../guide/overview/">Workflow & getting started</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Walkthrough notebooks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../nbs/0_ingest_data/">0. Ingest the data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../nbs/1_sample_overlap_and_contamination/">1. Sample overlap and contamination</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning/">2. The vAIRRify audit</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Advanced examples</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning_bcr/">B cells (IGH)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning_vlasova/">Another dataset and label</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../concepts/">Concepts</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../germline/">Germline variation</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API reference</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Overview</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#module-overview">Module overview</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-formats-conventions">Data formats &amp; conventions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#results-export">Results &amp; export</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.results.Result">Result</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.results.save">save</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="repertoires/">Repertoires & features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="design/">Study design & analyses</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="plots/">Plotting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="stat_utils/">Statistics (stat_utils)</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../limitations/">Limitations</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">vAIRRify</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">API reference</li>
+      <li class="breadcrumb-item active">Overview</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/vincentvandeuren/vairrify/edit/master/docs/api/index.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="api-reference">API reference</h1>
+<p>Quick map of the <code>vairrify</code> public API. Click a module in the sidebar or table below for full
+signatures, parameters, and return schemas.</p>
+<h2 id="module-overview">Module overview</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it covers</th>
+<th>Key entry points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="repertoires/">Repertoires &amp; features</a></td>
+<td>Loading a <code>tcrio</code> dataset, feature blocks, metadata edits, and QC</td>
+<td><code>vf.load</code>, <code>vf.feature_blocks</code>, <code>Repertoires</code>, <code>QCResult</code></td>
+</tr>
+<tr>
+<td><a href="design/">Study design &amp; analyses</a></td>
+<td>Variable roles, locked sample set, unsupervised &amp; supervised confounder checks</td>
+<td><code>StudyDesign</code>, <code>BalanceResult</code>, <code>PCAResult</code>, <code>VarianceResult</code>, <code>BaselineResult</code>, <code>ShapResult</code></td>
+</tr>
+<tr>
+<td><a href="plots/">Plotting</a></td>
+<td>Publication-ready figures for every audit step</td>
+<td><code>vf.plots.qc</code>, <code>balance</code>, <code>pca</code>, <code>pca_by_batch</code>, <code>variance</code>, <code>baseline</code>, <code>roc_pr</code>, <code>within_batch</code>, <code>shap</code>, <code>shap_beeswarm</code></td>
+</tr>
+<tr>
+<td><a href="stat_utils/">Statistics (<code>stat_utils</code>)</a></td>
+<td>Lower-level statistical routines (PERMANOVA, PVCA, dispersion, Cramér's V)</td>
+<td><code>prepare_design</code>, <code>permanova</code>, <code>pvca</code>, <code>dispersion</code>, <code>variation_partitioning</code>, <code>cramers_v</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-formats-conventions">Data formats &amp; conventions</h2>
+<ul>
+<li><strong>Input dataset (<code>vf.load</code>):</strong> A directory written by <code>tcrio</code>'s <code>DatasetIngester</code> containing
+  standardised clonotype tables and patient/repertoire metadata.</li>
+<li><strong>Tables:</strong> Every analysis step returns either a <code>polars.DataFrame</code> or a <code>Result</code> subclass whose
+  <code>.table</code> attribute is a <code>polars.DataFrame</code> (displayed directly as a table in Jupyter notebooks).</li>
+<li><strong>Exports (<code>vf.save</code>):</strong> Writes each result's <code>.table</code> as <code>&lt;name&gt;.tsv</code>, dropping list-typed columns.</li>
+<li><strong>Figures (<code>vf.plots.*</code>):</strong> Every plotting function takes the corresponding step result and
+  returns a <code>matplotlib.figure.Figure</code>.</li>
+</ul>
+<h2 id="results-export">Results &amp; export</h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="vairrify.results.Result" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Result</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Base container returned by audit steps.</p>
+<p>Displays as <code>table</code> in Jupyter notebooks; subclasses attach extra arrays and metadata
+consumed by <code>vairrify.plots</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>table</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Primary Polars DataFrame summary of the step.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.results.save" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">save</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">save</span><span class="p">(</span><span class="n">out_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="o">**</span><span class="n">results</span><span class="p">:</span> <span class="n">Result</span> <span class="o">|</span> <span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Export one or more step results or Polars DataFrames as TSV files.</p>
+<p>List-typed columns are dropped before writing so every output is a flat tab-separated table
+named <code>&lt;keyword&gt;.tsv</code> inside <code>out_dir</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>out_dir</code></b>
+                  (<code><span title="str">str</span> | <span title="pathlib.Path">Path</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Destination directory (created if it does not exist).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>**results</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="Result
+
+
+  
+      dataclass
+   (vairrify.results.Result)" href="#vairrify.results.Result">Result</a> | <span title="polars.DataFrame">DataFrame</span></code>, default:
+                      <code>{}</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Keyword arguments mapping output stems to a <code>Result</code> or <code>pl.DataFrame</code>,
+e.g. <code>vf.save("results/", qc=qc, variance=var, baseline=base)</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="list">list</span>[<span title="pathlib.Path">Path</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p>List of paths written.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../germline/" class="btn btn-neutral float-left" title="Germline variation"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="repertoires/" class="btn btn-neutral float-right" title="Repertoires & features">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/vincentvandeuren/vairrify" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../germline/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="repertoires/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+<script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

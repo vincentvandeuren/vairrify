@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Vincent M.L. Van Deuren" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Repertoires & features - vAIRRify</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Repertoires \u0026 features";
+        var mkdocs_page_input_path = "api/repertoires.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> vAIRRify
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../guide/overview/">Workflow & getting started</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Walkthrough notebooks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/0_ingest_data/">0. Ingest the data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/1_sample_overlap_and_contamination/">1. Sample overlap and contamination</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning/">2. The vAIRRify audit</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Advanced examples</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning_bcr/">B cells (IGH)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning_vlasova/">Another dataset and label</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../concepts/">Concepts</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../germline/">Germline variation</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API reference</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Repertoires & features</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#repertoires">Repertoires</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.repertoires.Repertoires">Repertoires</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.repertoires.Repertoires.ids">ids</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.repertoires.Repertoires.present">present</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.repertoires.Repertoires.load">load</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.repertoires.Repertoires.overview">overview</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.repertoires.Repertoires.with_metadata">with_metadata</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.repertoires.Repertoires.qc">qc</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.repertoires.Repertoires.design">design</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.repertoires.Repertoires.profile">profile</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.repertoires.Repertoires.weights">weights</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#quality-control">Quality control</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.qc.QCResult">QCResult</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.qc.QCResult.failed">failed</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.qc.QCResult.atypical">atypical</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.qc.QCResult.flagged">flagged</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#feature-blocks">Feature blocks</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.features.feature_blocks">feature_blocks</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.features.FeatureBlock">FeatureBlock</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.features.FeatureBlock.operation">operation</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.features.FeatureBlock.supports">supports</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#vairrify.features.FeatureBlock.read">read</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.features.gene_usage_profile">gene_usage_profile</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../design/">Study design & analyses</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../plots/">Plotting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../stat_utils/">Statistics (stat_utils)</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../limitations/">Limitations</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">vAIRRify</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">API reference</li>
+      <li class="breadcrumb-item active">Repertoires & features</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/vincentvandeuren/vairrify/edit/master/docs/api/repertoires.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="repertoires-features">Repertoires &amp; features</h1>
+<p>Loading an ingested <code>tcrio</code> dataset, choosing feature blocks, inspecting/cleaning metadata, and
+running repertoire quality control (Stage 1).</p>
+<p><code>vf.load</code> is an alias for <code>Repertoires.load</code>. Built-in blocks are registered in <code>vf.FEATURE_BLOCKS</code>.</p>
+<h2 id="repertoires">Repertoires</h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="vairrify.repertoires.Repertoires" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Repertoires</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Immutable container for a loaded <code>tcrio</code> dataset, its metadata, and chosen feature blocks.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Dataset directory name.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>locus</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Receptor locus selected at load (e.g. <code>"TRB"</code>, <code>"IGH"</code>).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>features</code></b>
+                  (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Names of the loaded feature blocks.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>metadata</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Polars DataFrame with one row per repertoire in dataset order, including
+auto-added <code>log10_clonotypes</code> and <code>random_control</code> columns.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>clonotypes</code></b>
+                  (<code><span title="numpy.ndarray">ndarray</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>1D float array of unique clonotype counts per repertoire (<code>NaN</code> if missing).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>X</code></b>
+                  (<code><span title="numpy.ndarray">ndarray</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>2D float array of shape <code>(n_repertoires, n_features)</code> concatenating all loaded blocks.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>feature_names</code></b>
+                  (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Column names corresponding to <code>X</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>block_of</code></b>
+                  (<code><span title="numpy.ndarray">ndarray</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>1D array mapping each column of <code>X</code> to its feature block name.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>seed</code></b>
+                  (<code><span title="int">int</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Random seed used for <code>random_control</code> and downstream stochastic analyses.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="vairrify.repertoires.Repertoires.ids" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ids</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">ids</span><span class="p">:</span> <span class="n">ndarray</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>1D array of <code>repertoire_id</code> values in dataset order.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="vairrify.repertoires.Repertoires.present" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">present</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">present</span><span class="p">:</span> <span class="n">ndarray</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Repertoires with every feature for this locus.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="vairrify.repertoires.Repertoires.load" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">load</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">load</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">locus</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">features</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">run_operations</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'Repertoires'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Load metadata, sequencing depth, and feature blocks from an ingested <code>tcrio</code> dataset.</p>
+<p>Two helper metadata columns are added automatically: <code>log10_clonotypes</code> (log10 unique
+clonotype count; pass in <code>other_technical</code> to include depth as a covariate) and
+<code>random_control</code> (three random groups <code>r1</code>/<code>r2</code>/<code>r3</code>, always included as a
+negative control).</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>path</code></b>
+                  (<code><span title="str">str</span> | <span title="pathlib.Path">Path</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Path to a <code>tcrio</code> dataset directory created by <code>DatasetIngester</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>locus</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Receptor locus to audit (e.g. <code>"TRB"</code>, <code>"TRA"</code>, <code>"IGH"</code>).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>features</code></b>
+                  (<code><span title="str">str</span> | <span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Single feature block name or sequence of block names (see
+<code>vf.feature_blocks()</code>).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>seed</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>0</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Random seed for <code>random_control</code>, PERMANOVA permutations, and CV folds.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>run_operations</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>If <code>True</code>, automatically run any missing or outdated <code>tcrio</code>
+operations required by <code>features</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>&#39;Repertoires&#39;</code>
+              –
+              <div class="doc-md-description">
+                <p>Immutable <code>Repertoires</code> object ready for <code>overview()</code>, <code>with_metadata()</code>,</p>
+              </div>
+            </li>
+            <li>
+                  <code>&#39;Repertoires&#39;</code>
+              –
+              <div class="doc-md-description">
+                <p><code>qc()</code>, and <code>design()</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="vairrify.repertoires.Repertoires.overview" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">overview</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">overview</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Summarise every metadata column.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="polars.DataFrame">DataFrame</span></code>
+              –
+              <div class="doc-md-description">
+                <p>Polars DataFrame with columns <code>column</code>, <code>kind</code> (<code>"continuous"</code> or</p>
+              </div>
+            </li>
+            <li>
+                  <code><span title="polars.DataFrame">DataFrame</span></code>
+              –
+              <div class="doc-md-description">
+                <p><code>"categorical"</code>), <code>dtype</code>, <code>distinct</code>, <code>nulls</code>, <code>examples</code>, and</p>
+              </div>
+            </li>
+            <li>
+                  <code><span title="polars.DataFrame">DataFrame</span></code>
+              –
+              <div class="doc-md-description">
+                <p><code>varies within patient</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="vairrify.repertoires.Repertoires.with_metadata" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">with_metadata</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">with_metadata</span><span class="p">(</span><span class="o">*</span><span class="n">exprs</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="o">**</span><span class="n">named</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'Repertoires'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return a new <code>Repertoires</code> with added or transformed metadata columns.</p>
+<p>Accepts the same positional and keyword Polars expressions as
+<code>polars.DataFrame.with_columns</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>*exprs</code></b>
+                  (<code><span title="polars.Expr">Expr</span></code>, default:
+                      <code>()</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Polars expressions evaluated against <code>self.metadata</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>**named</code></b>
+                  (<code><span title="polars.Expr">Expr</span></code>, default:
+                      <code>{}</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Named Polars expressions aliased to their keyword names.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>&#39;Repertoires&#39;</code>
+              –
+              <div class="doc-md-description">
+                <p>New <code>Repertoires</code> instance (does not mutate <code>self</code>).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="vairrify.repertoires.Repertoires.qc" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">qc</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">qc</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">min_clonotypes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">max_zero</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">outlier_iqr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QCResult</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Flag low-depth, missing-gene, and atypical-profile repertoires.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>min_clonotypes</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>1000</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Repertoires with fewer unique clonotypes are flagged <code>"low depth"</code>
+(hard failure).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>max_zero</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>10</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Repertoires with more than <code>max_zero</code> unobserved genes in gene-usage
+blocks are flagged <code>"missing genes"</code> (hard failure).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>outlier_iqr</code></b>
+                  (<code><span title="float">float</span></code>, default:
+                      <code>3</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Repertoires whose distance to the typical profile exceeds
+<code>Q3 + outlier_iqr * IQR</code> are flagged <code>"atypical profile"</code> (advisory).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><a class="autorefs autorefs-internal" title="QCResult
+
+
+  
+      dataclass
+   (vairrify.qc.QCResult)" href="#vairrify.qc.QCResult">QCResult</a></code>
+              –
+              <div class="doc-md-description">
+                <p><code>QCResult</code> with <code>table</code>, <code>failed</code>, <code>atypical</code>, and <code>flagged</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="vairrify.repertoires.Repertoires.design" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">design</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">design</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">batch</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">other_technical</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">covariates</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">controls</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">exclude</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">covariate_missing</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'level'</span><span class="p">,</span> <span class="n">min_level_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StudyDesign</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Fix variable roles and lock the analysed sample set for Stage 3 analyses.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>label</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Categorical metadata column representing the prediction target.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>batch</code></b>
+                  (<code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Categorical metadata column representing the primary technical grouping, or
+<code>None</code> if no batch variable is available.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>other_technical</code></b>
+                  (<code><span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]</code>, default:
+                      <code>()</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Additional technical metadata columns (e.g. <code>["log10_clonotypes"]</code>).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>covariates</code></b>
+                  (<code><span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]</code>, default:
+                      <code>()</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Biological metadata columns (e.g. <code>["age", "sex"]</code>).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>controls</code></b>
+                  (<code><span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]</code>, default:
+                      <code>()</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Negative-control metadata columns (<code>"random_control"</code> is always added).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>exclude</code></b>
+                  (<code><span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]</code>, default:
+                      <code>()</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Repertoire IDs to exclude (typically <code>qc.failed</code>).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>covariate_missing</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>&#39;level&#39;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Handling of missing categorical covariates: <code>"level"</code> encodes
+missing values as <code>"unknown"</code>; <code>"drop"</code> excludes those repertoires from PCA
+and variance analysis.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>min_level_size</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>5</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Categorical covariate/control levels with fewer than <code>min_level_size</code>
+repertoires are merged into <code>"other"</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><a class="autorefs autorefs-internal" title="StudyDesign
+
+
+  
+      dataclass
+   (vairrify.design.StudyDesign)" href="../design/#vairrify.design.StudyDesign">StudyDesign</a></code>
+              –
+              <div class="doc-md-description">
+                <p><code>StudyDesign</code> ready for <code>balance()</code>, <code>pca()</code>, <code>variance()</code>, <code>baseline()</code>,</p>
+              </div>
+            </li>
+            <li>
+                  <code><a class="autorefs autorefs-internal" title="StudyDesign
+
+
+  
+      dataclass
+   (vairrify.design.StudyDesign)" href="../design/#vairrify.design.StudyDesign">StudyDesign</a></code>
+              –
+              <div class="doc-md-description">
+                <p><code>within_batch()</code>, and <code>shap()</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="vairrify.repertoires.Repertoires.profile" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">profile</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">profile</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The features as QC, PCA and the variance analysis see them: each block's profile
+(e.g. log1p counts, L2-normalised per repertoire for gene usage).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="vairrify.repertoires.Repertoires.weights" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">weights</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">weights</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Per feature, 1 / sqrt(how many features of its block vary in <code>X</code>, the repertoires analysed): applied to
+standardised features, every block counts equally. A feature that doesn't vary (e.g. an HLA allele nobody
+carries) adds nothing, so it mustn't count towards its block's size either; it gets weight 0.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div><h2 id="quality-control">Quality control</h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="vairrify.qc.QCResult" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">QCResult</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="Result
+
+
+  
+      dataclass
+   (vairrify.results.Result)" href="../#vairrify.results.Result">Result</a></code></p>
+
+
+
+        <p>Per-repertoire quality-control metrics and flags.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>table</code></b>
+                  (<code><span title="polars.DataFrame">DataFrame</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Polars DataFrame with columns <code>repertoire_id</code>, <code>clonotypes</code>, <code>genes at zero</code>,
+<code>distance</code> (RMS robust z-score to the typical profile), and <code>flags</code>
+(comma-separated combination of <code>"low depth"</code>, <code>"missing genes"</code>, and
+<code>"atypical profile"</code>), sorted by <code>distance</code> descending.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>cutoff</code></b>
+                  (<code><span title="float">float</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Distance threshold above which a repertoire is flagged <code>"atypical profile"</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>min_clonotypes</code></b>
+                  (<code><span title="int">int</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Depth threshold below which a repertoire is flagged <code>"low depth"</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="vairrify.qc.QCResult.failed" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">failed</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">failed</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Repertoire IDs failing hard QC (<code>"low depth"</code> or <code>"missing genes"</code>). Pass to <code>design(..., exclude=qc.failed)</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="vairrify.qc.QCResult.atypical" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">atypical</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">atypical</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Repertoire IDs flagged with an <code>"atypical profile"</code> (advisory; may reflect biology).</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="vairrify.qc.QCResult.flagged" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">flagged</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">flagged</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>All repertoire IDs with any QC flag (<code>failed</code> union <code>atypical</code>).</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div><h2 id="feature-blocks">Feature blocks</h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.features.feature_blocks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">feature_blocks</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">feature_blocks</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>List all registered feature blocks available for <code>vf.load(..., features=...)</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="polars.DataFrame">DataFrame</span></code>
+              –
+              <div class="doc-md-description">
+                <p>Polars DataFrame with columns <code>block</code>, <code>kind</code> (<code>"technical"</code> or <code>"biological"</code>),</p>
+              </div>
+            </li>
+            <li>
+                  <code><span title="polars.DataFrame">DataFrame</span></code>
+              –
+              <div class="doc-md-description">
+                <p><code>source</code> (backing <code>tcrio</code> operation), and <code>description</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="vairrify.features.FeatureBlock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">FeatureBlock</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Definition of a per-repertoire feature table backed by a <code>tcrio</code> dataset.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Block name passed to <code>vf.load(..., features=...)</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>kind</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p><code>"technical"</code> or <code>"biological"</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>description</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Human-readable summary shown in <code>vf.feature_blocks()</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>read_table</code></b>
+                  (<code><span title="typing.Callable">Callable</span>[[<span title="tcr_io.dataset.Dataset">Dataset</span>], <span title="polars.DataFrame">DataFrame</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Callable <code>(Dataset) -&gt; pl.DataFrame</code> returning <code>repertoire_id</code> plus
+numeric feature columns.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>artifact</code></b>
+                  (<code><span title="typing.Optional">Optional</span>[<span title="tcr_io.structure.Artifact">Artifact</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Optional <code>tcrio</code> artifact read by <code>read_table</code>; <code>None</code> if no operation
+is required.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>profile</code></b>
+                  (<code><span title="typing.Optional">Optional</span>[<span title="typing.Callable">Callable</span>[[<span title="numpy.ndarray">ndarray</span>, <span title="numpy.ndarray">ndarray</span>], <span title="numpy.ndarray">ndarray</span>]]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Optional transform <code>(X, clonotypes) -&gt; X_profile</code> used by QC, PCA, and
+variance analysis (e.g., <code>gene_usage_profile</code>).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="vairrify.features.FeatureBlock.operation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">operation</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">operation</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">type</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The <code>tcrio</code> operation class producing <code>artifact</code>, or <code>None</code>.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="vairrify.features.FeatureBlock.supports" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">supports</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">supports</span><span class="p">(</span><span class="n">locus</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return whether this feature block supports the given receptor locus (e.g. <code>"TRB"</code>, <code>"IGH"</code>).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="vairrify.features.FeatureBlock.read" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read</span><span class="p">(</span><span class="n">ds</span><span class="p">:</span> <span class="n">Dataset</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">run_operations</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read this block from a <code>tcrio</code> dataset, optionally running its operation if missing or stale.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>ds</code></b>
+                  (<code><span title="tcr_io.dataset.Dataset">Dataset</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>A <code>tcrio</code> <code>Dataset</code> already filtered to a single locus.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>run_operations</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>If <code>True</code>, run the backing <code>tcrio</code> operation when missing or outdated.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="polars.DataFrame">DataFrame</span></code>
+              –
+              <div class="doc-md-description">
+                <p>Polars DataFrame with column <code>repertoire_id</code> followed by <code>Float64</code> feature columns.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.features.gene_usage_profile" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">gene_usage_profile</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">gene_usage_profile</span><span class="p">(</span><span class="n">freq</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">,</span> <span class="n">clonotypes</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Transform gene frequencies into a log1p-count, L2-normalised profile per repertoire.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>freq</code></b>
+                  (<code><span title="numpy.ndarray">ndarray</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Repertoires x genes matrix of clonotype usage frequencies.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>clonotypes</code></b>
+                  (<code><span title="numpy.ndarray">ndarray</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Total unique clonotypes per repertoire.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+              –
+              <div class="doc-md-description">
+                <p>Array of shape <code>freq.shape</code> with <code>log1p(freq * clonotypes)</code> L2-normalised per row.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="Overview"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../design/" class="btn btn-neutral float-right" title="Study design & analyses">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/vincentvandeuren/vairrify" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../design/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+<script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

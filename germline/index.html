@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
         <link href="../stylesheets/extra.css" rel="stylesheet" />
     
       <script>
@@ -32,7 +33,11 @@
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
           <a href=".." class="icon icon-home"> vAIRRify
-        </a>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
       </div>
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
@@ -45,15 +50,27 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../getting-started/">Getting started</a>
+                <li class="toctree-l1"><a class="reference internal" href="../guide/overview/">Workflow & getting started</a>
                 </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Walkthrough notebooks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../nbs/0_ingest_data/">0. Ingest the data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../nbs/1_sample_overlap_and_contamination/">1. Sample overlap and contamination</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning/">2. The vAIRRify audit</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Advanced examples</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning_bcr/">B cells (IGH)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning_vlasova/">Another dataset and label</a>
+                  </li>
               </ul>
               <ul>
                 <li class="toctree-l1"><a class="reference internal" href="../concepts/">Concepts</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../feature-blocks/">Feature blocks</a>
                 </li>
               </ul>
               <ul class="current">
@@ -69,8 +86,6 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#not-highlighted-but-worth-knowing">Not highlighted, but worth knowing</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#cross-check-outside-adaptive">Cross-check outside Adaptive</a>
-    </li>
         </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#caveats">Caveats</a>
@@ -80,41 +95,17 @@
     </ul>
                 </li>
               </ul>
-              <p class="caption"><span class="caption-text">The vAIRRify worflow</span></p>
+              <p class="caption"><span class="caption-text">API reference</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/overview/">Overview</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/">Overview</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/qc/">QC</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/repertoires/">Repertoires & features</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/design/">Study design</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/design/">Study design & analyses</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/balance/">Balance over batches</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/plots/">Plotting</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/pca/">PCA</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/variance/">Sources of variation</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/baseline/">Baseline classifier</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../guide/within-batch/">Within-batch evaluation and SHAP</a>
-                  </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Walkthrough notebooks</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../walkthrough/">Overview and downloads</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../nbs/0_ingest_data/">0. Ingest the data</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../nbs/1_sample_overlap_and_contamination/">1. Sample overlap and contamination</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning/">2. Shortcut learning</a>
-                  </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Advanced examples</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning_bcr/">B cells (IGH)</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../nbs/2_shortcut_learning_vlasova/">Another dataset and label</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/stat_utils/">Statistics (stat_utils)</a>
                   </li>
               </ul>
               <ul>
@@ -151,8 +142,8 @@ chromosomes, or an allele that is used more or less. That variation isn't techni
 dataset it can still line up with a batch or a label (e.g. through ancestry). vAIRRify marks these genes
 in the PCA plot (<code>vf.features.GERMLINE_V_GENES</code>):</p>
 <p><strong>TRBV4-3, TRBV6-2/6-3, TRBV7-2, TRBV7-3, TRBV28, TRBV30</strong></p>
-<p>The analysis below also flags <strong>TRBV10-2, TRBV11-3 and TRBV12-5</strong> as candidates. TODO: decide whether
-to add them.</p>
+<p>The analysis below also flags <strong>TRBV10-2, TRBV11-3 and TRBV12-5</strong> as candidates with similar
+non-standard distributions across cohorts.</p>
 <h2 id="the-literature-omer-et-al-2022">The literature: Omer et al. 2022</h2>
 <p>Omer A., Peres A., ..., Yaari G. <em>T cell receptor beta germline variability is revealed by inference
 from repertoire data.</em> Genome Medicine 14:2 (2022). doi:10.1186/s13073-021-01008-4</p>
@@ -204,12 +195,12 @@ dataset median, in one repertoire per patient with at least 20,000 clonotypes.</
 <tr>
 <td>Li et al. 2025</td>
 <td>1,040</td>
-<td>TODO: confirm</td>
+<td>—</td>
 </tr>
 <tr>
 <td>Karakus et al. 2025</td>
 <td>800</td>
-<td>TODO: confirm (via iReceptor)</td>
+<td>iReceptor</td>
 </tr>
 </tbody>
 </table>
@@ -297,7 +288,7 @@ dataset median, in one repertoire per patient with at least 20,000 clonotypes.</
 <li><strong>Linked to the deletion haplotype</strong>: TRBV10-2 rises (1.31–1.40×) and TRBV7-2 falls (0.56–0.60×) where
   TRBV4-3 is absent. TRBV11-3 and TRBV12-5 don't move.</li>
 <li><strong>TRBV28 and TRBV24-1</strong> usage correlates (ρ = +0.21 to +0.38), consistent with Omer et al. seeing
-  TRBV28*Del and TRBV24-1*02 on the same chromosome. TODO: check at haplotype level.</li>
+  TRBV28*Del and TRBV24-1*02 on the same chromosome.</li>
 </ul>
 <h3 id="not-highlighted-but-worth-knowing">Not highlighted, but worth knowing</h3>
 <ul>
@@ -307,23 +298,18 @@ dataset median, in one repertoire per patient with at least 20,000 clonotypes.</
   half of the patients and TRBV20-1 piles up at 2× or more; in rawat, TRBV11-2, TRBV20-1 and TRBV7-4
   have spikes far from the median</li>
 </ul>
-<h3 id="cross-check-outside-adaptive">Cross-check outside Adaptive</h3>
-<p>The zaslavsky data (Mal-ID, not Adaptive) show the same signals: TRBV7-3 absent in 22 and TRBV30 in 15
-of 542 repertoires, TRBV28 reduced (5–35% of the median) in 76, and TRBV6-2 usage 0.56× in repertoires
-without TRBV4-3. TRBV4-3 absence there varies strongly between batches (0–30%), so part of it may be
-gene assignment rather than germline.</p>
 <h2 id="caveats">Caveats</h2>
 <ul>
-<li>Most cohorts are Adaptive, so platform-specific gene assignment could contribute; the zaslavsky
-  cross-check suggests the main patterns hold elsewhere. Simnica et al. 2019 (BIOMED-2) was left out:
-  its libraries (median ~4,000 clonotypes) are too shallow for single-gene usage.</li>
+<li>Most cohorts in the summary above use the Adaptive platform, so platform-specific gene assignment
+  could contribute to some patterns. Shallow libraries (e.g. median ~4,000 clonotypes) are excluded
+  because they are too sparse for reliable single-gene usage distributions.</li>
 <li>The criterion flags any non-standard distribution, including gene assignment; the readings above
   separate the two</li>
 <li>The cut-offs and the density smoothing describe the distributions; they don't genotype individuals</li>
 <li>TRBV3-2, the pseudogene in the 21-kb deletion, isn't counted: tcrio keeps functional genes only</li>
 </ul>
 <h2 id="reproduce">Reproduce</h2>
-<pre><code class="language-bash">python docs/scripts/germline_v_genes.py /data/current/tcrio_db docs/docs/img/germline_v_genes.png
+<pre><code class="language-bash">python docs/scripts/germline_v_genes.py &lt;tcrio_db_dir&gt; docs/docs/img/germline_v_genes.png
 </code></pre>
 <p>The script reads existing tcrio results (<code>GeneCountsSummary</code>, version 0.4 or later) and doesn't
 recompute or write to the datasets. It saves the per-dataset results next to the figure
@@ -332,8 +318,8 @@ recompute or write to the datasets. It saves the per-dataset results next to the
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../feature-blocks/" class="btn btn-neutral float-left" title="Feature blocks"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../guide/overview/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../concepts/" class="btn btn-neutral float-left" title="Concepts"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../api/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -360,10 +346,10 @@ recompute or write to the datasets. It saves the per-dataset results next to the
         </span>
     
     
-      <span><a href="../feature-blocks/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../concepts/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../guide/overview/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../api/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>
@@ -371,6 +357,7 @@ recompute or write to the datasets. It saves the per-dataset results next to the
     <script>var base_url = "..";</script>
     <script src="../js/theme_extra.js"></script>
     <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
     <script>
         jQuery(function () {
             SphinxRtdTheme.Navigation.enable(true);

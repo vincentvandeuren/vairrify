@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
         <link href="../../stylesheets/extra.css" rel="stylesheet" />
     
       <script>
@@ -32,7 +33,11 @@
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
           <a href="../.." class="icon icon-home"> vAIRRify
-        </a>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
       </div>
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
@@ -45,49 +50,16 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../../getting-started/">Getting started</a>
+                <li class="toctree-l1"><a class="reference internal" href="../../guide/overview/">Workflow & getting started</a>
                 </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../../concepts/">Concepts</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../../feature-blocks/">Feature blocks</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../../germline/">Germline variation</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">The vAIRRify worflow</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../../guide/overview/">Overview</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../guide/qc/">QC</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../guide/design/">Study design</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../guide/balance/">Balance over batches</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../guide/pca/">PCA</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../guide/variance/">Sources of variation</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../guide/baseline/">Baseline classifier</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../guide/within-batch/">Within-batch evaluation and SHAP</a>
-                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Walkthrough notebooks</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../../walkthrough/">Overview and downloads</a>
-                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../0_ingest_data/">0. Ingest the data</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../1_sample_overlap_and_contamination/">1. Sample overlap and contamination</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../2_shortcut_learning/">2. Shortcut learning</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../2_shortcut_learning/">2. The vAIRRify audit</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Advanced examples</span></p>
@@ -108,21 +80,42 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#4-design-assign-variables-and-covariates">4. Design - assign variables and covariates</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#5-is-the-label-balanced-over-batches-fig-s1">5. Is the label balanced over batches? (Fig. S1)</a>
+    <li class="toctree-l2"><a class="reference internal" href="#5-is-the-label-balanced-over-batches">5. Is the label balanced over batches?</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#6-pca-fig-2b">6. PCA (Fig. 2B)</a>
+    <li class="toctree-l2"><a class="reference internal" href="#6-pca">6. PCA</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#7-sources-of-variation-fig-2a">7. Sources of variation (Fig. 2A)</a>
+    <li class="toctree-l2"><a class="reference internal" href="#7-sources-of-variation">7. Sources of variation</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#10-baseline-classifier-can-the-features-predict-the-label-table-1-fig-3a">10. Baseline classifier: can the features predict the label? (Table 1, Fig. 3A)</a>
+    <li class="toctree-l2"><a class="reference internal" href="#8-baseline-classifier-can-the-features-predict-the-label">8. Baseline classifier: can the features predict the label?</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#8-within-batch-evaluation-does-it-hold-once-the-batch-is-fixed">8. Within-batch evaluation: does it hold once the batch is fixed?</a>
+    <li class="toctree-l2"><a class="reference internal" href="#9-within-batch-evaluation-does-it-hold-once-the-batch-is-fixed">9. Within-batch evaluation: does it hold once the batch is fixed?</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#9-interpretability-driving-features-of-the-baseline-model">9. Interpretability: driving features of the baseline model</a>
+    <li class="toctree-l2"><a class="reference internal" href="#10-interpretability-driving-features-of-the-baseline-model">10. Interpretability: driving features of the baseline model</a>
     </li>
     </ul>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../2_shortcut_learning_vlasova/">Another dataset and label</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../concepts/">Concepts</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../germline/">Germline variation</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../api/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../api/repertoires/">Repertoires & features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../api/design/">Study design & analyses</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../api/plots/">Plotting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../api/stat_utils/">Statistics (stat_utils)</a>
                   </li>
               </ul>
               <ul>
@@ -564,11 +557,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="step-2-vairrify-analysis-technical-variation-labels-and-shortcuts">Step 2 - vAIRRify analysis: technical variation, labels and shortcuts<a class="anchor-link" href="#step-2-vairrify-analysis-technical-variation-labels-and-shortcuts">¶</a></h1><p>General repertoire properties such as V-gene usage and repertoire size can be shaped by biology, but also by various technical factors including primer efficiency, library prep and sequencing depth.
 When a batch lines up with a label such as disease, those technical differences give a downstream model a shortcut.
-This notebook follows the first part of the manuscript (Fig. 2, Table 1, Fig. 3) to find such <strong>shortcut learning</strong> opportunities for one label:</p>
+This notebook walks through a vAIRRify audit to detect <strong>shortcut learning</strong> opportunities for one label:</p>
 <ul>
-<li>What drives variation in the features: the batch, the label, or the covariates? (steps 7–9)</li>
-<li>Can a simple classifier on general repertoire features predict the label? (step 10)</li>
-<li>Does that signal hold within mixed-label batches, or does it vanish once the batch is fixed? (step 11)</li>
+<li>What drives variation in the features: the batch, the label, or the covariates? (steps 5–7)</li>
+<li>Can a simple classifier on general repertoire features predict the label? (step 8)</li>
+<li>Does that signal hold within mixed-label batches, or does it vanish once the batch is fixed? (steps 9–10)</li>
 </ul>
 <p><strong>You choose the features once, in step 1.</strong> QC, PCA, the variance analysis and the baseline classifier all use them. To compare features, e.g. V genes with depth, rerun the notebook with another choice.</p>
 <p>Practically, we make use of the previously ingested data and its standardized format, and the <code>vairrify</code> package, which provides the key methods and plotting functions for each step of the analysis.</p>
@@ -686,7 +679,7 @@ output_dir = Path("../reports")            # where the tables are saved, at the 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1-select-features">1. Select features<a class="anchor-link" href="#1-select-features">¶</a></h2><p>The general repertoire properties described in the manuscript are available as per-repertoire tables. In this step, you decide which of these tables are used as features. These properties span a range between likely technical features (e.g. V gene frequencies) and likely biological blocks (e.g. inferred HLA), although exactly separating these repertoire-shaping factors is not the goal of this analysis.</p>
+<h2 id="1-select-features">1. Select features<a class="anchor-link" href="#1-select-features">¶</a></h2><p>General repertoire properties are available as per-repertoire feature tables. In this step, you decide which of these tables are used as features. These properties span a range between likely technical features (e.g. V gene frequencies) and likely biological blocks (e.g. inferred HLA), although exactly separating these repertoire-shaping factors is not the goal of this analysis.</p>
 <p>You can select a single or multiple blocks. With several blocks, each counts equally in QC, PCA and the variance analysis, however many features it has.</p>
 </div>
 </div>
@@ -1006,7 +999,7 @@ qc.table.filter(pl.col("flags") != "")</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4-design-assign-variables-and-covariates">4. Design - assign variables and covariates<a class="anchor-link" href="#4-design-assign-variables-and-covariates">¶</a></h2><p>The variables are the manuscript's <strong>repertoire-shaping factors</strong> (Fig. 1): technical factors, the label (disease status), biological covariates, and controls. Each variable gets one role; its kind is the one in step 2. One design looks at one label: for a second label, make a second design.</p>
+<h2 id="4-design-assign-variables-and-covariates">4. Design - assign variables and covariates<a class="anchor-link" href="#4-design-assign-variables-and-covariates">¶</a></h2><p>Variables are grouped into <strong>repertoire-shaping factors</strong>: technical factors, the label (disease status), biological covariates, and controls. Each variable gets one role; its kind is the one in step 2. One design looks at one label: for a second label, make a second design.</p>
 <table>
 <thead>
 <tr>
@@ -1165,8 +1158,8 @@ design.summary()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5-is-the-label-balanced-over-batches-fig-s1">5. Is the label balanced over batches? (Fig. S1)<a class="anchor-link" href="#5-is-the-label-balanced-over-batches-fig-s1">¶</a></h2><p>Repertoires per batch and label level, and how tied label and batch are (bias-corrected Cramér's V): <strong>balanced</strong> (V &lt; 0.1), a model gains little from recognising the batch; <strong>imbalanced</strong> (0.1–0.5), a shortcut is possible; <strong>confounded</strong> (V ≥ 0.5), batch and label largely coincide and the features can't separate them.</p>
-<p>Only <strong>mixed-label batches</strong>, holding more than one label level, allow a within-batch evaluation (step 11). Single-label batches are marked in the heatmap.</p>
+<h2 id="5-is-the-label-balanced-over-batches">5. Is the label balanced over batches?<a class="anchor-link" href="#5-is-the-label-balanced-over-batches">¶</a></h2><p>Repertoires per batch and label level, and how tied label and batch are (bias-corrected Cramér's V): <strong>balanced</strong> (V &lt; 0.1), a model gains little from recognising the batch; <strong>imbalanced</strong> (0.1–0.5), a shortcut is possible; <strong>confounded</strong> (V ≥ 0.5), batch and label largely coincide and the features can't separate them.</p>
+<p>Only <strong>mixed-label batches</strong>, holding more than one label level, allow a within-batch evaluation (steps 9–10). Single-label batches are marked in the heatmap.</p>
 </div>
 </div>
 </div>
@@ -1238,7 +1231,7 @@ balance</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6-pca-fig-2b">6. PCA (Fig. 2B)<a class="anchor-link" href="#6-pca-fig-2b">¶</a></h2><p>The leading <code>n_components</code> components of the features (for gene usage: log1p counts, L2-normalised, then scaled). The plots show two of them, <code>x</code> and <code>y</code>, coloured by the label, next to the features that load most on those two. V genes whose usage varies between people for germline reasons (<code>vf.features.GERMLINE_V_GENES</code>: deletion polymorphisms and linked alleles), so that their variation needn't be technical, are marked in orange. The second figure has one panel per batch. Batches forming their own clusters means batch drives the features.</p>
+<h2 id="6-pca">6. PCA<a class="anchor-link" href="#6-pca">¶</a></h2><p>The leading <code>n_components</code> components of the features (for gene usage: log1p counts, L2-normalised, then scaled). The plots show two of them, <code>x</code> and <code>y</code>, coloured by the label, next to the features that load most on those two. V genes whose usage varies between people for germline reasons (<code>vf.features.GERMLINE_V_GENES</code>: deletion polymorphisms and linked alleles), so that their variation needn't be technical, are marked in orange. The second figure has one panel per batch. Batches forming their own clusters means batch drives the features.</p>
 </div>
 </div>
 </div>
@@ -1312,7 +1305,7 @@ vf.plots.pca_by_batch(pca, x=x, y=y);</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7-sources-of-variation-fig-2a">7. Sources of variation (Fig. 2A)<a class="anchor-link" href="#7-sources-of-variation-fig-2a">¶</a></h2><ul>
+<h2 id="7-sources-of-variation">7. Sources of variation<a class="anchor-link" href="#7-sources-of-variation">¶</a></h2><ul>
 <li><strong>PVCA</strong> (left) splits variance into components, averaged over the leading PCs. Continuous variables are binned: with the edges in <code>pvca_bins</code>, otherwise into <code>pvca_n_bins</code> equal-sized groups.</li>
 <li><strong>PERMANOVA</strong> (right) gives each variable's share of the total variation <strong>alone</strong> and <strong>adjusted</strong> for all others. A label that is large alone but small adjusted shows up mainly through what it is tied to, usually the batch. Controls should sit near zero.</li>
 </ul>
@@ -1386,7 +1379,7 @@ var</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="10-baseline-classifier-can-the-features-predict-the-label-table-1-fig-3a">10. Baseline classifier: can the features predict the label? (Table 1, Fig. 3A)<a class="anchor-link" href="#10-baseline-classifier-can-the-features-predict-the-label-table-1-fig-3a">¶</a></h2><p>A random forest predicts each label class against the rest, scored out of fold. With <code>cv_column</code> the folds are the downstream model's own, so this shows what <em>that</em> model could exploit. Without it, 3 random folds keep patients together, are stratified on batch × label, and are repeated <code>cv_repeats</code> times. The batch (positive control) and the controls (should sit at 0.5) are predicted too.</p>
+<h2 id="8-baseline-classifier-can-the-features-predict-the-label">8. Baseline classifier: can the features predict the label?<a class="anchor-link" href="#8-baseline-classifier-can-the-features-predict-the-label">¶</a></h2><p>A random forest predicts each label class against the rest, scored out of fold. With <code>cv_column</code> the folds are the downstream model's own, so this shows what <em>that</em> model could exploit. Without it, 3 random folds keep patients together, are stratified on batch × label, and are repeated <code>cv_repeats</code> times. The batch (positive control) and the controls (should sit at 0.5) are predicted too.</p>
 </div>
 </div>
 </div>
@@ -1458,7 +1451,7 @@ base.table.with_columns(pl.col(pl.Float64).round(3))</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="8-within-batch-evaluation-does-it-hold-once-the-batch-is-fixed">8. Within-batch evaluation: does it hold once the batch is fixed?<a class="anchor-link" href="#8-within-batch-evaluation-does-it-hold-once-the-batch-is-fixed">¶</a></h2><p>The manuscript's within-batch evaluation, applied to the baseline classifier. For each label class: <strong>all batches</strong>, the AUC from step 10, next to <strong>within batch</strong>, the same out-of-fold scores judged inside the mixed-label batches that hold at least <code>min_group_class_size</code> of both the class and the rest. A high AUC across batches that drops within batches points to a batch shortcut. Blank cells could not be tested: no batch holds both.</p>
+<h2 id="9-within-batch-evaluation-does-it-hold-once-the-batch-is-fixed">9. Within-batch evaluation: does it hold once the batch is fixed?<a class="anchor-link" href="#9-within-batch-evaluation-does-it-hold-once-the-batch-is-fixed">¶</a></h2><p>Within-batch evaluation of the baseline classifier. For each label class: <strong>all batches</strong>, the AUC from step 8, next to <strong>within batch</strong>, the same out-of-fold scores judged inside the mixed-label batches that hold at least <code>min_group_class_size</code> of both the class and the rest. A high AUC across batches that drops within batches points to a batch shortcut. Blank cells could not be tested: no batch holds both.</p>
 </div>
 </div>
 </div>
@@ -1526,7 +1519,7 @@ within.with_columns(pl.col(pl.Float64).round(2))</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="9-interpretability-driving-features-of-the-baseline-model">9. Interpretability: driving features of the baseline model<a class="anchor-link" href="#9-interpretability-driving-features-of-the-baseline-model">¶</a></h2>
+<h2 id="10-interpretability-driving-features-of-the-baseline-model">10. Interpretability: driving features of the baseline model<a class="anchor-link" href="#10-interpretability-driving-features-of-the-baseline-model">¶</a></h2>
 </div>
 </div>
 </div>
@@ -1537,7 +1530,7 @@ within.with_columns(pl.col(pl.Float64).round(2))</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Which features carry it?</strong> (Fig. 3B) Mean |SHAP| over out-of-fold repertoires, for <code>target</code> (a label class), by default the most recoverable class. Pink bars: positively associated with the class, a higher value pushes towards it; blue: negatively associated (the sign of the correlation between a feature's value and its SHAP value). Features that also load on the PCs in step 8 point to batch.</p>
+<p><strong>Which features carry it?</strong> Mean |SHAP| over out-of-fold repertoires, for <code>target</code> (a label class), by default the most recoverable class. Pink bars: positively associated with the class, a higher value pushes towards it; blue: negatively associated (the sign of the correlation between a feature's value and its SHAP value). Features that also load on the PCs in step 6 point to batch.</p>
 </div>
 </div>
 </div>
@@ -1671,7 +1664,7 @@ shap</div>
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../2_shortcut_learning/" class="btn btn-neutral float-left" title="2. Shortcut learning"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../2_shortcut_learning/" class="btn btn-neutral float-left" title="2. The vAIRRify audit"><span class="icon icon-circle-arrow-left"></span> Previous</a>
         <a href="../2_shortcut_learning_vlasova/" class="btn btn-neutral float-right" title="Another dataset and label">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
@@ -1710,6 +1703,7 @@ shap</div>
     <script>var base_url = "../..";</script>
     <script src="../../js/theme_extra.js"></script>
     <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
     <script>
         jQuery(function () {
             SphinxRtdTheme.Navigation.enable(true);

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Vincent M.L. Van Deuren" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Plotting - vAIRRify</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Plotting";
+        var mkdocs_page_input_path = "api/plots.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> vAIRRify
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../guide/overview/">Workflow & getting started</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Walkthrough notebooks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/0_ingest_data/">0. Ingest the data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/1_sample_overlap_and_contamination/">1. Sample overlap and contamination</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning/">2. The vAIRRify audit</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Advanced examples</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning_bcr/">B cells (IGH)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../nbs/2_shortcut_learning_vlasova/">Another dataset and label</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../concepts/">Concepts</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../germline/">Germline variation</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API reference</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../repertoires/">Repertoires & features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../design/">Study design & analyses</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Plotting</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#stage-1-unsupervised-plots">Stage 1 &amp; unsupervised plots</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.plots.qc">qc</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.plots.balance">balance</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.plots.pca">pca</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.plots.pca_by_batch">pca_by_batch</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.plots.variance">variance</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#supervised-interpretability-plots">Supervised &amp; interpretability plots</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.plots.baseline">baseline</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.plots.roc_pr">roc_pr</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.plots.within_batch">within_batch</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.plots.shap">shap</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#vairrify.plots.shap_beeswarm">shap_beeswarm</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../stat_utils/">Statistics (stat_utils)</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../limitations/">Limitations</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">vAIRRify</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">API reference</li>
+      <li class="breadcrumb-item active">Plotting</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/vincentvandeuren/vairrify/edit/master/docs/api/plots.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="plotting-vairrifyplots">Plotting (<code>vairrify.plots</code>)</h1>
+<p>Each plotting function takes the corresponding audit step's result and returns a
+<code>matplotlib.figure.Figure</code>.</p>
+<h2 id="stage-1-unsupervised-plots">Stage 1 &amp; unsupervised plots</h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.plots.qc" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">qc</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">qc</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">QCResult</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">plt</span><span class="o">.</span><span class="n">Figure</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Scatter plot of repertoire depth (log10 clonotypes) vs. distance to the typical profile.</p>
+<p>Draws horizontal and vertical threshold lines at <code>result.cutoff</code> and
+<code>log10(result.min_clonotypes)</code>, colouring repertoires by status (<code>ok</code>, <code>atypical</code>,
+<code>failed</code>).</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>result</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="QCResult
+
+
+  
+      dataclass
+   (vairrify.qc.QCResult)" href="../repertoires/#vairrify.qc.QCResult">QCResult</a></code>)
+              –
+              <div class="doc-md-description">
+                <p><code>QCResult</code> returned by <code>reps.qc()</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="matplotlib.pyplot.Figure">Figure</span></code>
+              –
+              <div class="doc-md-description">
+                <p><code>matplotlib.figure.Figure</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.plots.balance" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">balance</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">balance</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">BalanceResult</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Repertoires per batch and label level; single-label batches are marked.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.plots.pca" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pca</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">pca</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">PCAResult</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'PC1'</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'PC2'</span><span class="p">,</span> <span class="n">highlight</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">GERMLINE_V_GENES</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Two of the leading PCs and the top features driving them. Features in <code>highlight</code> (by default
+V genes whose usage varies for germline reasons) are marked in orange. With several blocks, a
+third panel splits each PC's explained variance by block and reports how much of each block's
+own variance the shown PCs capture.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.plots.pca_by_batch" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pca_by_batch</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">pca_by_batch</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">PCAResult</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'PC1'</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'PC2'</span><span class="p">,</span> <span class="n">ncols</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Small-multiples PCA scatter plot with one panel per batch coloured over all others in grey.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>result</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="PCAResult
+
+
+  
+      dataclass
+   (vairrify.variance.PCAResult)" href="../design/#vairrify.variance.PCAResult">PCAResult</a></code>)
+              –
+              <div class="doc-md-description">
+                <p><code>PCAResult</code> returned by <code>design.pca()</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>x</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>&#39;PC1&#39;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Principal component for the x-axis (default <code>"PC1"</code>).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>y</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>&#39;PC2&#39;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Principal component for the y-axis (default <code>"PC2"</code>).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>ncols</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>4</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Number of subplot columns.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="typing.Optional">Optional</span>[<span title="matplotlib.pyplot.Figure">Figure</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p><code>matplotlib.figure.Figure</code>, or <code>None</code> if <code>result.batch</code> is <code>None</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.plots.variance" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">variance</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">variance</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">VarianceResult</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>PVCA variance shares next to PERMANOVA R² alone and adjusted.</p>
+
+
+    </div>
+
+</div><h2 id="supervised-interpretability-plots">Supervised &amp; interpretability plots</h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.plots.baseline" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">baseline</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">baseline</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">BaselineResult</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Baseline classifier out-of-fold ROC AUC per class (label, batch, and controls).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.plots.roc_pr" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">roc_pr</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">roc_pr</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">BaselineResult</span><span class="p">,</span> <span class="n">variable</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">classes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Out-of-fold ROC and precision-recall curves of the baseline classifier: one per class of <code>variable</code> (by
+default the label), each against the rest; <code>classes</code> picks some. Colours from colorcet's glasbey_dark, which
+stays distinct for many classes. Chance (thin, dotted) is the diagonal (ROC) and, in the class's colour, the
+class's share of the repertoires (PR). With <code>cv_repeats</code> &gt; 1 the scores are averaged over the repeats, as for
+the table, so the curves' AUC and AP match it.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.plots.within_batch" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">within_batch</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">within_batch</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>AUC with all batches combined vs within mixed-label batches (blank: no batch holds both classes).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.plots.shap" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">shap</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">shap</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">ShapResult</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Top features carrying a label class by mean |SHAP|, coloured by whether they are positively
+associated with it (a higher value pushes towards the class, pink) or negatively (blue).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="vairrify.plots.shap_beeswarm" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">shap_beeswarm</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">shap_beeswarm</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">ShapResult</span><span class="p">,</span> <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'value'</span><span class="p">,</span> <span class="n">others</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>The repertoires behind <code>shap</code>: one dot per repertoire and feature, at its out-of-fold SHAP value (how
+much that feature moved the repertoire's predicted probability of the class). Dots pile up where values
+are similar; their height within a row means nothing else. Same features, same order as <code>shap</code>.</p>
+<p>by="value": coloured by the feature's value in that repertoire (pink high, blue low).
+by="batch": coloured by the repertoire's batch, triangles for repertoires of the class: which batches
+carry the signal. With more batches than colours, those with the largest SHAP values keep a colour.
+others: a last row with, per repertoire, the summed SHAP values of all the features not shown (grey
+when coloured by value). Show more features with <code>design.shap(base, top=...)</code>.</p>
+
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../design/" class="btn btn-neutral float-left" title="Study design & analyses"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../stat_utils/" class="btn btn-neutral float-right" title="Statistics (stat_utils)">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/vincentvandeuren/vairrify" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../design/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../stat_utils/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+<script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
