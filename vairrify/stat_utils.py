@@ -458,7 +458,7 @@ def permanova(
     terms: Optional[Sequence[str]] = None,
     distance: Distance = "euclidean",
     permutations: Permutations = 999,
-    seed=None,
+    seed: Optional[int] = None,
 ) -> pl.DataFrame:
     """PERMANOVA (``vegan::adonis2``) of the design's variables, read four ways.
 
@@ -634,7 +634,7 @@ def dispersion(
     distance: Distance = "euclidean",
     centre: str = "median",
     permutations: Permutations = 999,
-    seed=None,
+    seed: Optional[int] = None,
 ) -> DispersionResult:
     """Do groups differ in spread? (``vegan::betadisper`` + ``permutest``).
 

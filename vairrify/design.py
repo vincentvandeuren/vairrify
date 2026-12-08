@@ -1,9 +1,9 @@
-"""Steps 5-11: the study design, a fixed choice of variables and samples, and the analyses on it.
+"""Study design: a fixed choice of variables and samples, and the analyses run on it.
 
-The variables are the manuscript's repertoire-shaping factors (Fig. 1): technical factors (batch,
-depth, ...), the label a model would predict (disease status), biological covariates (age, sex,
-ancestry, ...), and controls that should explain nothing. A variable's kind follows its dtype:
-numbers are continuous, everything else categorical.
+Variables are grouped into repertoire-shaping roles: technical factors (`batch`, `other_technical`),
+the target `label` a model would predict, biological `covariates` (age, sex, ancestry, ...), and
+negative `controls` that should explain nothing. A variable's kind follows its dtype: numbers are
+continuous, everything else categorical.
 
 Samples: repertoires with every feature and a label and batch value, not excluded by QC. A
 patient's repertoires all stay: the baseline classifier's random folds keep them together, but
@@ -14,7 +14,7 @@ a continuous variable, and with `covariate_missing="drop"` those missing a categ
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Mapping, Optional, Sequence
+from typing import Any, Mapping, Optional, Sequence
 
 import numpy as np
 import polars as pl
@@ -29,7 +29,19 @@ from .results import Result
 
 @dataclass(frozen=True, repr=False)
 class BalanceResult(Result):
-    """`table`: repertoires per batch and label level, and whether each batch holds mixed labels."""
+    """Cross-tabulation of repertoires across batches and label levels.
+
+    Attributes:
+        table: Polars DataFrame with columns ``<batch>``, one count column per label level,
+            and ``batch type`` (``"mixed-label"`` or ``"single-label"``).
+        batch: Name of the batch column.
+        label: Name of the label column.
+        cramers_v: Bias-corrected Cramér's V between batch and label.
+        chi2_p: Chi-square test p-value for independence of batch and label.
+        design: Qualitative balance rating: ``"balanced"`` (V < 0.1), ``"imbalanced"``
+            (0.1 <= V < 0.5), or ``"confounded"`` (V >= 0.5).
+    """
+
     batch: str
     label: str
     cramers_v: float
@@ -39,6 +51,23 @@ class BalanceResult(Result):
 
 @dataclass(frozen=True)
 class StudyDesign:
+    """Locked variable roles and sample set on which all Stage 3 audit analyses run.
+
+    Create via ``reps.design(...)`` rather than instantiating directly.
+
+    Attributes:
+        repertoires: Underlying ``Repertoires`` object.
+        roles: Mapping from metadata column name to role (``"technical"``, ``"label"``,
+            ``"covariate"``, or ``"control"``).
+        kinds: Mapping from metadata column name to ``"categorical"`` or ``"continuous"``.
+        label: Target label column name.
+        batch: Primary batch column name, or ``None``.
+        metadata: Polars DataFrame for all repertoires with rare covariate/control levels
+            merged into ``"other"``.
+        keep: Boolean mask of repertoires included in the locked sample set.
+        excluded: Boolean mask of repertoires excluded by ``exclude=``.
+    """
+
     repertoires: Repertoires
     roles: Mapping[str, str]             # variable -> technical / label / covariate / control
     kinds: Mapping[str, str]             # variable -> categorical / continuous
@@ -98,7 +127,12 @@ class StudyDesign:
         return [v for v in self.roles if v in self.structure.variables]
 
     def summary(self) -> pl.DataFrame:
-        """Each variable's role and kind, and how PVCA treats it."""
+        """Summarise each variable's role, kind, distinct/missing counts, and PVCA handling.
+
+        Returns:
+            Polars DataFrame with columns ``variable``, ``role``, ``kind``, ``distinct``,
+            ``nulls``, and ``PVCA`` (``"binned"`` or ``"as is"``).
+        """
         md = self.repertoires.metadata
         return pl.DataFrame({
             "variable": list(self.roles),
@@ -110,7 +144,11 @@ class StudyDesign:
         })
 
     def samples(self) -> pl.DataFrame:
-        """How many repertoires each analysis uses, and where the rest went."""
+        """Report repertoire and patient counts retained at each filtering stage.
+
+        Returns:
+            Polars DataFrame with columns ``step`` and ``repertoires``.
+        """
         reps = self.repertoires
         present = reps.present
         return pl.DataFrame([
@@ -125,9 +163,15 @@ class StudyDesign:
     # --- 7. balance -------------------------------------------------------------------------
 
     def balance(self) -> BalanceResult:
-        """Repertoires per batch and label level (manuscript Fig. S1), and how tied label and batch are
-        (bias-corrected Cramér's V): balanced < 0.1 <= imbalanced < 0.5 <= confounded. Only mixed-label
-        batches, holding more than one label level, allow a within-batch evaluation."""
+        """Cross-tabulate repertoires per batch and label level and quantify confounding.
+
+        Computes bias-corrected Cramér's V (``balanced`` < 0.1 <= ``imbalanced`` < 0.5 <=
+        ``confounded``) and marks each batch as ``mixed-label`` or ``single-label``. Only
+        mixed-label batches allow a within-batch evaluation.
+
+        Returns:
+            ``BalanceResult`` with ``table``, ``cramers_v``, ``chi2_p``, and ``design``.
+        """
         if not self.batch:
             raise ValueError("no batch set")
         md = self.metadata.filter(pl.Series(self.keep))
@@ -144,26 +188,93 @@ class StudyDesign:
 
     # --- 8-9. structure ---------------------------------------------------------------------
 
-    def pca(self, n_components: int = 10, block: Optional[str] = None):
-        """Manuscript Fig. 2B. By default of all loaded blocks together, each counting equally; `block`
-        restricts it to one of them. `.block_shares` shows which blocks drive each PC."""
+    def pca(self, n_components: int = 10, block: Optional[str] = None) -> _variance.PCAResult:
+        """Run PCA on the standardised, block-weighted feature matrix.
+
+        Args:
+            n_components: Maximum number of principal components to compute.
+            block: Optional single feature block name to analyse on its own. If ``None``,
+                all loaded blocks are analysed together with equal total variance per block.
+
+        Returns:
+            ``PCAResult`` with loadings ``table``, per-repertoire ``scores``, ``explained``
+            variance ratios, and ``block_shares``.
+        """
         return _variance.pca(self, n_components, block)
 
     def variance(self, *, permutations: int = 999, pvca_bins: Optional[Mapping[str, Sequence[float]]] = None,
-                 pvca_n_bins: int = 4):
-        """Manuscript Fig. 2A (PVCA, with at least two features) and PERMANOVA."""
+                 pvca_n_bins: int = 4) -> _variance.VarianceResult:
+        """Quantify how much feature variation each metadata variable explains.
+
+        Runs PVCA (Python port of ``pvca::pvcaBatchAssess`` without ``vsn2`` normalisation;
+        requires at least two features) alongside PERMANOVA (``vegan::adonis2``, R² alone
+        and adjusted for all other variables).
+
+        Args:
+            permutations: Number of permutations for PERMANOVA p-values.
+            pvca_bins: Optional mapping of continuous variable names to explicit bin edges
+                for PVCA (e.g. ``{"age": [0, 20, 40, 60, float("inf")]}``).
+            pvca_n_bins: Number of quantile bins used for continuous variables not in
+                ``pvca_bins``.
+
+        Returns:
+            ``VarianceResult`` with ``table`` (``variable``, ``role``, ``kind``, ``PVCA share``,
+            ``R² alone``, ``R² adjusted``, ``p adjusted``), ``pvca``, ``n_pcs``, and ``model_r2``.
+        """
         return _variance.variance(self, permutations=permutations, pvca_bins=pvca_bins or {}, pvca_n_bins=pvca_n_bins)
 
     # --- 10-11. baseline classifier, within batch -------------------------------------------
 
-    def baseline(self, *, cv_column: Optional[str] = None, rf=None, min_class_size: int = 10, cv_repeats: int = 3):
-        """Manuscript Table 1."""
+    def baseline(self, *, cv_column: Optional[str] = None, rf: Any = None, min_class_size: int = 10,
+                 cv_repeats: int = 3) -> _baseline.BaselineResult:
+        """Fit an out-of-fold random-forest baseline classifier for label, batch, and control classes.
+
+        Each categorical class is predicted one-versus-rest. By default uses 400 trees,
+        ``max_features=0.05``, ``max_depth=10``, and ``class_weight="balanced_subsample"``.
+
+        Args:
+            cv_column: Optional metadata column containing pre-defined cross-validation fold
+                IDs (e.g. a downstream model's splits). If ``None``, uses 3-fold
+                ``StratifiedGroupKFold`` grouped by ``patient_id`` and stratified on
+                ``batch x label``, repeated ``cv_repeats`` times.
+            rf: Optional scikit-learn classifier overriding ``default_forest()``.
+            min_class_size: Skip classes with fewer than ``min_class_size`` positive or
+                negative repertoires.
+            cv_repeats: Number of random CV repeats to average when ``cv_column`` is ``None``.
+
+        Returns:
+            ``BaselineResult`` with ``table`` (``variable``, ``role``, ``class``, ``n``,
+            ``positives``, ``auc``, ``ap``) and per-class out-of-fold ``fits``.
+        """
         return _baseline.baseline(self, cv_column=cv_column, rf=rf, min_class_size=min_class_size, cv_repeats=cv_repeats)
 
-    def within_batch(self, base, *, min_group_class_size: int = 5) -> pl.DataFrame:
+    def within_batch(self, base: _baseline.BaselineResult, *, min_group_class_size: int = 5) -> pl.DataFrame:
+        """Compare out-of-fold baseline AUC across all batches vs. inside mixed-label batches.
+
+        Args:
+            base: ``BaselineResult`` returned by ``design.baseline()``.
+            min_group_class_size: Minimum number of both positive and negative repertoires
+                a batch must hold to be included as a mixed-label batch for a class.
+
+        Returns:
+            Polars DataFrame with columns ``class``, ``all batches``, ``within batch``
+            (sample-size-weighted mean AUC across eligible mixed-label batches, or ``null``
+            if none qualify), ``mixed-label batches``, and ``batches with class``.
+        """
         return _baseline.within_batch(self, base, min_group_class_size=min_group_class_size)
 
-    def shap(self, base, target: Optional[str] = None, top: int = 15):
-        """Mean |SHAP| for one label class (`target`); by default the most recoverable one. Draw it with
-        `plots.shap`, and the per-repertoire values with `plots.shap_beeswarm`."""
+    def shap(self, base: _baseline.BaselineResult, target: Optional[str] = None, top: int = 15) -> _baseline.ShapResult:
+        """Compute out-of-fold TreeSHAP feature importances for one label class.
+
+        Args:
+            base: ``BaselineResult`` returned by ``design.baseline()``.
+            target: Label class to explain. If ``None``, selects the label class with the
+                highest baseline ROC AUC.
+            top: Number of top features to keep in ``table`` and per-repertoire arrays.
+
+        Returns:
+            ``ShapResult`` with ``table`` (``feature``, ``mean_abs_shap``,
+            ``value-SHAP correlation``, ``association``) and per-repertoire arrays for
+            ``vf.plots.shap_beeswarm``.
+        """
         return _baseline.shap_importance(self, base, target=target, top=top)

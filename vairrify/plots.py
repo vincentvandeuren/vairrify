@@ -32,7 +32,19 @@ FEATURE_VALUE = sns.blend_palette([BLUE, "#d6d5d0", PINK], as_cmap=True)  # a fe
 ROLE_COLORS = {"technical": BLUE, "label": ORANGE, "covariate": AQUA, "control": GREY, "residual / interactions": "#d6d5d0"}
 
 
-def qc(result: QCResult):
+def qc(result: QCResult) -> plt.Figure:
+    """Scatter plot of repertoire depth (log10 clonotypes) vs. distance to the typical profile.
+
+    Draws horizontal and vertical threshold lines at ``result.cutoff`` and
+    ``log10(result.min_clonotypes)``, colouring repertoires by status (``ok``, ``atypical``,
+    ``failed``).
+
+    Args:
+        result: ``QCResult`` returned by ``reps.qc()``.
+
+    Returns:
+        ``matplotlib.figure.Figure``.
+    """
     status = pl.when(pl.col("flags").str.contains("|".join(FAILURES))).then(pl.lit("failed")) \
         .when(pl.col("flags") != "").then(pl.lit("atypical")).otherwise(pl.lit("ok"))
     df = result.table.with_columns(pl.col("clonotypes").log10().alias("log10 clonotypes"), status.alias("status"))
@@ -48,7 +60,7 @@ def qc(result: QCResult):
 
 
 def balance(result: BalanceResult):
-    """Repertoires per batch and label level (manuscript Fig. S1); single-label batches are marked."""
+    """Repertoires per batch and label level; single-label batches are marked."""
     counts = result.table.with_columns(
         pl.when(pl.col("batch type") == "single-label").then(pl.format("{} (single-label)", result.batch))
         .otherwise(pl.col(result.batch)).alias(result.batch)).drop("batch type").to_pandas().set_index(result.batch)
@@ -114,10 +126,10 @@ def _block_bars(result: PCAResult, x: str, y: str, ax):
 
 
 def pca(result: PCAResult, x: str = "PC1", y: str = "PC2", highlight: Sequence[str] = GERMLINE_V_GENES):
-    """Manuscript Fig. 2B: two of the leading PCs, and the features driving them. Features in
-    `highlight` (by default V genes whose usage varies for germline reasons) are marked in orange.
-    With several blocks, a third panel splits each PC's explained variance by block, and gives how much of
-    each block's own variance the PCs capture."""
+    """Two of the leading PCs and the top features driving them. Features in `highlight` (by default
+    V genes whose usage varies for germline reasons) are marked in orange. With several blocks, a
+    third panel splits each PC's explained variance by block and reports how much of each block's
+    own variance the shown PCs capture."""
     palette, colour = _colour(result.scores, result.label)
     pcs = result.scores.with_columns(colour.alias("colour"))
     top = result.table.with_columns((pl.col(x) ** 2 + pl.col(y) ** 2).alias("length")).sort("length", descending=True).head(12)
@@ -146,8 +158,18 @@ def pca(result: PCAResult, x: str = "PC1", y: str = "PC2", highlight: Sequence[s
     return fig
 
 
-def pca_by_batch(result: PCAResult, x: str = "PC1", y: str = "PC2", ncols: int = 4):
-    """One panel per batch: its repertoires coloured over all the others in grey."""
+def pca_by_batch(result: PCAResult, x: str = "PC1", y: str = "PC2", ncols: int = 4) -> Optional[plt.Figure]:
+    """Small-multiples PCA scatter plot with one panel per batch coloured over all others in grey.
+
+    Args:
+        result: ``PCAResult`` returned by ``design.pca()``.
+        x: Principal component for the x-axis (default ``"PC1"``).
+        y: Principal component for the y-axis (default ``"PC2"``).
+        ncols: Number of subplot columns.
+
+    Returns:
+        ``matplotlib.figure.Figure``, or ``None`` if ``result.batch`` is ``None``.
+    """
     if not result.batch:
         return None
     palette, colour = _colour(result.scores, result.label)
@@ -170,7 +192,7 @@ def pca_by_batch(result: PCAResult, x: str = "PC1", y: str = "PC2", ncols: int =
 
 
 def variance(result: VarianceResult):
-    """Manuscript Fig. 2A (PVCA), next to PERMANOVA R² alone and adjusted."""
+    """PVCA variance shares next to PERMANOVA R² alone and adjusted."""
     fig, (ax_pvca, ax_perm) = plt.subplots(1, 2, figsize=(14, 0.45 * result.table.height + 2.5))
     if result.pvca is not None:
         continuous = result.table.filter(pl.col("kind") == "continuous")["variable"].to_list()
@@ -194,7 +216,7 @@ def variance(result: VarianceResult):
 
 
 def baseline(result: BaselineResult):
-    """Manuscript Table 1 as a figure: out-of-fold AUC per class."""
+    """Baseline classifier out-of-fold ROC AUC per class (label, batch, and controls)."""
     df = result.table.with_columns(pl.format("{}: {}", "variable", "class").alias("target"))
     fig, ax = plt.subplots(figsize=(8, 0.3 * df.height + 1.6))
     sns.barplot(df, y="target", x="auc", hue="role", palette=ROLE_COLORS, dodge=False, ax=ax)
@@ -260,7 +282,7 @@ def within_batch(table: pl.DataFrame):
 
 
 def shap(result: ShapResult):
-    """Manuscript Fig. 3B: the features carrying a label class, coloured by whether they are positively
+    """Top features carrying a label class by mean |SHAP|, coloured by whether they are positively
     associated with it (a higher value pushes towards the class, pink) or negatively (blue)."""
     more, less = f"positively associated with {result.target}", f"negatively associated with {result.target}"
     df = result.table.with_columns(pl.col("association").replace({"positive": more, "negative": less}))

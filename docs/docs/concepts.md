@@ -2,77 +2,85 @@
 
 ## Shortcut learning in AIRR-seq
 
-- Technical factors (sequencing run, library prep, depth, cell input) shape which receptors are
-  observed, and how many
-- When those factors line up with a label, a model can predict the label from them: a shortcut that
-  won't transfer to a clinic
+An observed adaptive immune receptor repertoire is shaped not only by the disease or phenotype of
+interest, but also by technical and biological factors. When those factors align with the prediction
+label, a machine-learning model can reach high accuracy by recognising the confounder instead of
+disease-specific biology — **shortcut learning** — and fail to generalise to independent cohorts or
+clinical settings.
 
-### In the manuscript (Fig. 1)
+- **Technical confounders** shape which receptors are observed and at what abundance: primer
+  hybridisation and amplification efficiency (which distort V/J-gene usage and clone frequencies),
+  RNA vs. DNA protocol and transcript stability, recovered cell input and sequencing depth (which
+  affect clonal abundance, diversity, and detection of rare V genes), and sample preparation or
+  sequencing run effects.
+- **Biological confounders** can also align with labels across cohorts: host genetics such as HLA
+  genotype (for diseases with HLA-associated risk), demographics (age, sex, ancestry), cell-subset
+  composition, and uneven geographic exposure histories (e.g. CMV or HIV prevalence coupled with
+  population HLA frequencies).
 
-- The observed repertoire is shaped by the disease-specific effect plus three factors: genetic
-  background and exposure history (biological), and technical factors (which receptors, and how many,
-  are sequenced)
-- Technical sources it names:
-    - primer hybridisation and amplification efficiency, which distort V-gene usage and clone
-      frequencies (and vary with GC content)
-    - transcript stability in RNA-based protocols
-    - the number of cells recovered and the sequencing depth, which affect clonal abundance, diversity
-      and the detection of rare V genes
-    - sample preparation (e.g. the technician), and cell composition and demographics differing between batches
-- Biological shortcuts:
-    - HLA genotype: for diseases with HLA-associated risk (e.g. T1D) a model can learn risk alleles
-      instead of disease-associated receptors
-    - infections with an uneven geography (HIV, CMV), together with geographic HLA frequencies: a
-      model can recognise where a subject comes from rather than the disease
-- Shortcuts in AIRR data are harder to spot than in imaging: a feature like V-gene frequency can be
-  shaped both by confounding and by the disease, and the disease-associated receptors that would serve
-  as ground truth are usually unknown
+Shortcuts in AIRR-seq are harder to spot than in many other domains because general repertoire
+properties (such as V-gene usage) can be shaped simultaneously by confounding and by true disease
+biology, while the disease-specific receptors that would serve as ground truth are usually unknown.
 
-## Repertoire-shaping factors and variable roles
+## Variable roles
 
-Every metadata variable used gets one role:
+Every metadata column passed to `reps.design(...)` is assigned one role:
 
-| Role | What it is | Example |
+| Role | What it is | Examples |
 |---|---|---|
-| `label` | what a downstream model would predict (categorical) | disease, serostatus |
-| `batch` | the main technical grouping | study, run, library prep |
-| `other_technical` | further technical factors | experiment, depth (`log10_clonotypes`) |
-| `covariates` | biological factors that may shape the repertoire | age, sex, ancestry |
-| `controls` | should explain nothing | CV fold, computational split, `random_control` |
+| `label` | Target a downstream model would predict (categorical) | `disease`, `serostatus` |
+| `batch` | Main technical grouping | `study`, `sequencing_run`, `library_prep` |
+| `other_technical` | Additional technical factors | `experiment`, `log10_clonotypes` |
+| `covariates` | Biological factors that may shape the repertoire | `age`, `sex`, `ancestry` |
+| `controls` | Negative controls that should explain no variation | `cv_fold`, `random_control` |
 
-- A variable's kind follows its dtype: numbers are continuous, everything else categorical
-- One design looks at one label; for a second label, make a second design
+- A variable's type (continuous vs. categorical) is inferred from its column dtype; cast numeric IDs
+  to strings with `reps.with_metadata(...)` if they should be treated as categorical.
+- Each `StudyDesign` audits one `label`; to audit a second label, create a second design.
 
-## Features
+## Feature blocks
 
-- The features come from one [feature block](feature-blocks.md), or several side by side
-- One feature selection per run: QC, PCA, variance and the baseline classifier all use it
-- With several blocks, each counts equally in QC, PCA and the variance analysis, however many
-  features it has
+A **feature block** is a per-repertoire feature table computed from a `tcrio` dataset. Call
+`vf.feature_blocks()` to list all available blocks:
 
-## Samples
+| Block | Kind | Source (`tcrio`) | Features |
+|---|---|---|---|
+| `V genes` | technical | `GeneCountsSummary` | Share of clonotypes using each V gene |
+| `J genes` | technical | `GeneCountsSummary` | Share of clonotypes using each J gene |
+| `VJ bias` | technical | `GeneCountsSummary` | Log ratio of each V–J pairing to independent V and J usage |
+| `VDJ stats` | technical | `VdjStatisticsSummary` | Mean, SD, skew, and kurtosis of trimming, P, and N nucleotides |
+| `depth` | technical | `RarefactionReport` | Reads and expected clonotypes at 20k / 48k / 200k / 500k reads |
+| `HLA` | biological | `RepertoireHlaInference` | Inferred HLA allele carriage (`score > 0.5`) |
 
-- Analysed: repertoires with every feature, a label and a batch, not excluded by QC
-- Repeated measures: a patient's repertoires all stay. The baseline's random folds keep them
-  together; PERMANOVA's permutations treat them as independent.
-- PCA and the variance analysis also drop repertoires missing a continuous variable
-- TODO: `covariate_missing`, `min_level_size`
+Key conventions:
 
-## Recommendations from the manuscript
+- **One feature selection per audit:** `vf.load(..., features=...)` loads either a single block or
+  several blocks side by side; QC, PCA, variance analysis, and the baseline classifier all operate on
+  that selection.
+- **Equal block weighting:** When multiple blocks are combined, each block's standardised features
+  are weighted by $1 / \sqrt{k}$ (where $k$ is the number of non-constant features in that block) so
+  every block contributes equal total variance to QC, PCA, and variance analysis regardless of its
+  size.
+- **Gene-usage profile (`V genes`, `J genes`):** For QC, PCA, and variance analysis, gene counts are
+  `log1p`-transformed and L2-normalised per repertoire. Identical genes (`TRBV6-2` and `TRBV6-3`) are
+  reported together as `TRBV6-2`. Known germline-variable V genes are highlighted in PCA loadings
+  (see [Germline variation](germline.md)).
+- **Depth vs. repertoire size:** Total unique clonotype count is not a standalone 1-feature block
+  (a single high-variance feature can dominate a joint PCA axis). Use the `depth` block for
+  rarefaction-based depth features, or include `log10_clonotypes` via
+  `other_technical=["log10_clonotypes"]`.
+- **HLA inference:** Inferred HLA scores are dichotomised at `0.5` so repertoire size does not leak
+  into the scores. HLA inference is currently TRB-only.
 
-For study design:
+## Sample handling & repeated measures
 
-- Process samples of the different labels in the same batches, so batch and disease aren't confounded
-- Match age, sex and ancestry between the disease and control groups
-
-For analysis (what vAIRRify automates):
-
-- Project the data, e.g. a PCA of V-gene usage, to find the largest sources of variation and outliers
-- Train a "basic" classifier on general repertoire properties to reveal biases missed by eye
-- In datasets integrated from several studies, evaluate on subsets of consistently generated
-  repertoires (within batch)
-
-Beyond vAIRRify:
-
-- Validate receptor-level models with well-characterised disease-associated receptors; their
-  frequency also makes a useful baseline
+- **Locked sample set:** `reps.design(...)` keeps repertoires that have complete feature values, a
+  non-missing `label` and `batch`, and are not listed in `exclude` (typically `qc.failed`). Every
+  downstream analysis runs on this locked sample set (`design.samples()` reports exact counts).
+- **Repeated measures:** All repertoires from a patient are retained. The baseline classifier's
+  random cross-validation splits keep all repertoires from the same patient in the same fold to
+  prevent patient-level leakage; PERMANOVA permutations currently treat repertoires as independent.
+- **Missing covariates and rare levels:** Continuous covariates with missing values are dropped for
+  PCA and variance analysis. Categorical covariate/control missing values are controlled by
+  `covariate_missing` (`"level"` creates an `"unknown"` group; `"drop"` removes the rows), and
+  levels smaller than `min_level_size` are merged into `"other"`.

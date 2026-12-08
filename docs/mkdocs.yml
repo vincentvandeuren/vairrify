@@ -7,28 +7,22 @@ theme: readthedocs
 nav:
   - Home: index.md
   - Installation: installation.md
-  - Getting started: getting-started.md
-  - Concepts: concepts.md
-  - Feature blocks: feature-blocks.md
-  - Germline variation: germline.md
-  - The vAIRRify worflow: 
-      - Overview:  guide/overview.md 
-      - QC: guide/qc.md
-      - Study design: guide/design.md
-      - Balance over batches: guide/balance.md
-      - PCA: guide/pca.md
-      - Sources of variation: guide/variance.md
-      - Baseline classifier: guide/baseline.md
-      - Within-batch evaluation and SHAP: guide/within-batch.md
+  - Workflow & getting started: guide/overview.md
   - Walkthrough notebooks:
-      - Overview and downloads: walkthrough.md
       - "0. Ingest the data": nbs/0_ingest_data.ipynb
       - "1. Sample overlap and contamination": nbs/1_sample_overlap_and_contamination.ipynb
-      - "2. Shortcut learning": nbs/2_shortcut_learning.ipynb
+      - "2. The vAIRRify audit": nbs/2_shortcut_learning.ipynb
   - Advanced examples:
       - "B cells (IGH)": nbs/2_shortcut_learning_bcr.ipynb
       - "Another dataset and label": nbs/2_shortcut_learning_vlasova.ipynb
-#   - API reference: reference.md
+  - Concepts: concepts.md
+  - Germline variation: germline.md
+  - API reference:
+      - Overview: api/index.md
+      - Repertoires & features: api/repertoires.md
+      - Study design & analyses: api/design.md
+      - Plotting: api/plots.md
+      - Statistics (stat_utils): api/stat_utils.md
   - Limitations: limitations.md
 
 extra_css:
@@ -38,14 +32,31 @@ markdown_extensions:
     - attr_list   # {: download=... } on the notebook download links
 
 plugins:
+    - search
+    - mkdocstrings:
+          handlers:
+              python:
+                  paths: [..]
+                  options:
+                      docstring_style: google
+                      docstring_section_style: list
+                      heading_level: 3
+                      show_source: false
+                      show_root_heading: true
+                      show_root_full_path: false
+                      show_root_members_full_path: false
+                      show_object_full_path: false
+                      show_signature_annotations: true
+                      separate_signature: true
+                      members_order: source
     - mkdocs-jupyter:
           notebook_dirs:
               nbs: ../notebooks
           ignore_h1_titles: true   # use the nav titles above; the three step-2 notebooks share one H1
 
 hooks:
-    - hooks/notebook_downloads.py   # copies each notebook to download/, for the links in walkthrough.md
+    - hooks/notebook_downloads.py   # copies each notebook to download/, for the links in guide/overview.md
 
 
-# Later: theme material (mkdocs-material), plugins mkdocstrings[python] for the API reference and
-# mkdocs-jupyter to render the walkthrough notebooks. Add them to the `docs` extra in pyproject.toml.
+# Later: theme material (mkdocs-material), plugins mkdocstrings[python] for the API reference.
+# Add them to the `docs` extra in pyproject.toml.

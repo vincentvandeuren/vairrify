@@ -1,9 +1,9 @@
 """Feature blocks: per-repertoire tables the audit can use, and where each comes from in tcrio.
 
-A block is one tcrio result read as one row per repertoire. Its kind follows the manuscript:
-"technical" blocks are the general repertoire properties that technical bias shapes (repertoire
-size, gene usage, VDJ recombination statistics); "biological" blocks are confounders such as
-inferred HLA. An analysis uses one block, or several side by side.
+A block is one tcrio result read as one row per repertoire. "technical" blocks capture general
+repertoire properties shaped by technical bias (gene usage, VJ pairing, VDJ recombination statistics,
+depth); "biological" blocks capture biological confounders such as inferred HLA carriage. An analysis
+uses one block, or several side by side.
 """
 
 from __future__ import annotations
@@ -20,7 +20,15 @@ from tcr_io.structure import Artifact
 
 
 def gene_usage_profile(freq: np.ndarray, clonotypes: np.ndarray) -> np.ndarray:
-    # The manuscript's gene-usage profile: log1p of the counts, L2-normalised per repertoire.
+    """Transform gene frequencies into a log1p-count, L2-normalised profile per repertoire.
+
+    Args:
+        freq: Repertoires x genes matrix of clonotype usage frequencies.
+        clonotypes: Total unique clonotypes per repertoire.
+
+    Returns:
+        Array of shape ``freq.shape`` with ``log1p(freq * clonotypes)`` L2-normalised per row.
+    """
     log_counts = np.log1p(freq * clonotypes[:, None])
     with np.errstate(invalid="ignore", divide="ignore"):
         return log_counts / np.linalg.norm(log_counts, axis=1, keepdims=True)
@@ -28,6 +36,20 @@ def gene_usage_profile(freq: np.ndarray, clonotypes: np.ndarray) -> np.ndarray:
 
 @dataclass(frozen=True)
 class FeatureBlock:
+    """Definition of a per-repertoire feature table backed by a ``tcrio`` dataset.
+
+    Attributes:
+        name: Block name passed to ``vf.load(..., features=...)``.
+        kind: ``"technical"`` or ``"biological"``.
+        description: Human-readable summary shown in ``vf.feature_blocks()``.
+        read_table: Callable ``(Dataset) -> pl.DataFrame`` returning ``repertoire_id`` plus
+            numeric feature columns.
+        artifact: Optional ``tcrio`` artifact read by ``read_table``; ``None`` if no operation
+            is required.
+        profile: Optional transform ``(X, clonotypes) -> X_profile`` used by QC, PCA, and
+            variance analysis (e.g., ``gene_usage_profile``).
+    """
+
     name: str
     kind: str                                         # "technical" or "biological"
     description: str
@@ -37,12 +59,23 @@ class FeatureBlock:
 
     @property
     def operation(self) -> Optional[type]:
+        """The ``tcrio`` operation class producing ``artifact``, or ``None``."""
         return self.artifact.owner if self.artifact is not None else None
 
     def supports(self, locus: str) -> bool:
+        """Return whether this feature block supports the given receptor locus (e.g. ``"TRB"``, ``"IGH"``)."""
         return self.operation is None or locus in self.operation.supported_loci
 
     def read(self, ds: Dataset, *, run_operations: bool = True) -> pl.DataFrame:
+        """Read this block from a ``tcrio`` dataset, optionally running its operation if missing or stale.
+
+        Args:
+            ds: A ``tcrio`` ``Dataset`` already filtered to a single locus.
+            run_operations: If ``True``, run the backing ``tcrio`` operation when missing or outdated.
+
+        Returns:
+            Polars DataFrame with column ``repertoire_id`` followed by ``Float64`` feature columns.
+        """
         if not self.supports(ds.locus):
             raise ValueError(f"{self.name!r} comes from {self.operation.__name__}, which does not run on {ds.locus}")
         if self.operation is not None and run_operations:
@@ -93,7 +126,7 @@ FEATURE_BLOCKS: dict[str, FeatureBlock] = {b.name: b for b in (
                  ops.VdjStatisticsSummary.summary),
     FeatureBlock("depth", "technical", "reads, and expected unique clonotypes at 20k / 48k / 200k / 500k reads (rarefaction)",
                  _depth, ops.RarefactionReport.rarefaction_curves),
-    # dichotomised as in the manuscript, so repertoire size does not leak in through the scores
+    # dichotomised at 0.5 so repertoire size does not leak in through the raw scores
     FeatureBlock("HLA", "biological", "inferred HLA carriage (score > 0.5)",
                  _result(ops.RepertoireHlaInference.inferred_hla,
                          lambda t: t.select("repertoire_id", (pl.exclude("repertoire_id") > 0.5).cast(pl.Float64))),
@@ -102,7 +135,12 @@ FEATURE_BLOCKS: dict[str, FeatureBlock] = {b.name: b for b in (
 
 
 def feature_blocks() -> pl.DataFrame:
-    """The blocks a feature set can be built from."""
+    """List all registered feature blocks available for ``vf.load(..., features=...)``.
+
+    Returns:
+        Polars DataFrame with columns ``block``, ``kind`` (``"technical"`` or ``"biological"``),
+        ``source`` (backing ``tcrio`` operation), and ``description``.
+    """
     return pl.DataFrame([
         {"block": b.name, "kind": b.kind, "source": b.operation.__name__ if b.operation else "read_table",
          "description": b.description}

@@ -1,17 +1,20 @@
-"""Steps 1-4: load a tcrio dataset, look at its metadata, clean it up, flag failed repertoires.
+"""Data preparation: load a tcrio dataset, inspect and clean metadata, and flag failed repertoires.
 
 `Repertoires` holds one row per repertoire: its metadata, its depth, and the features every
-analysis uses, from one feature block or several side by side (e.g. the manuscript's general
-repertoire properties). It never changes once made: `with_metadata` returns a new one, so
-re-running a notebook cell can't leave stale state behind. `design()` fixes the variables and the
-samples and hands over to `StudyDesign` for the analyses.
+analysis uses, from one feature block or several side by side (e.g. general repertoire properties).
+It never changes once made: `with_metadata` returns a new one, so re-running a notebook cell can't
+leave stale state behind. `design()` fixes the variables and the samples and hands over to
+`StudyDesign` for the analyses.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import Optional, Sequence
+from typing import TYPE_CHECKING, Optional, Sequence
+
+if TYPE_CHECKING:
+    from .design import StudyDesign
 
 import numpy as np
 import polars as pl
@@ -28,6 +31,21 @@ def kind(s: pl.Series) -> str:
 
 @dataclass(frozen=True)
 class Repertoires:
+    """Immutable container for a loaded ``tcrio`` dataset, its metadata, and chosen feature blocks.
+
+    Attributes:
+        name: Dataset directory name.
+        locus: Receptor locus selected at load (e.g. ``"TRB"``, ``"IGH"``).
+        features: Names of the loaded feature blocks.
+        metadata: Polars DataFrame with one row per repertoire in dataset order, including
+            auto-added ``log10_clonotypes`` and ``random_control`` columns.
+        clonotypes: 1D float array of unique clonotype counts per repertoire (``NaN`` if missing).
+        X: 2D float array of shape ``(n_repertoires, n_features)`` concatenating all loaded blocks.
+        feature_names: Column names corresponding to ``X``.
+        block_of: 1D array mapping each column of ``X`` to its feature block name.
+        seed: Random seed used for ``random_control`` and downstream stochastic analyses.
+    """
+
     name: str
     locus: str
     features: list[str]                     # the feature blocks every analysis uses
@@ -44,9 +62,26 @@ class Repertoires:
     @classmethod
     def load(cls, path: str | Path, locus: str, features: str | Sequence[str], *,
              seed: int = 0, run_operations: bool = True) -> "Repertoires":
-        """Metadata, depth and the feature blocks, one row per repertoire, running a block's tcrio
-        operation where it is missing or out of date. Two metadata columns are added: `log10_clonotypes` (depth; list
-        it in `other_technical` to use it) and `random_control` (three random groups, a negative control)."""
+        """Load metadata, sequencing depth, and feature blocks from an ingested ``tcrio`` dataset.
+
+        Two helper metadata columns are added automatically: ``log10_clonotypes`` (log10 unique
+        clonotype count; pass in ``other_technical`` to include depth as a covariate) and
+        ``random_control`` (three random groups ``r1``/``r2``/``r3``, always included as a
+        negative control).
+
+        Args:
+            path: Path to a ``tcrio`` dataset directory created by ``DatasetIngester``.
+            locus: Receptor locus to audit (e.g. ``"TRB"``, ``"TRA"``, ``"IGH"``).
+            features: Single feature block name or sequence of block names (see
+                ``vf.feature_blocks()``).
+            seed: Random seed for ``random_control``, PERMANOVA permutations, and CV folds.
+            run_operations: If ``True``, automatically run any missing or outdated ``tcrio``
+                operations required by ``features``.
+
+        Returns:
+            Immutable ``Repertoires`` object ready for ``overview()``, ``with_metadata()``,
+            ``qc()``, and ``design()``.
+        """
         features = [features] if isinstance(features, str) else list(features)
         if unknown := [b for b in features if b not in FEATURE_BLOCKS]:
             raise ValueError(f"unknown feature block(s) {unknown}; see vf.feature_blocks()")
@@ -72,6 +107,7 @@ class Repertoires:
 
     @property
     def ids(self) -> np.ndarray:
+        """1D array of ``repertoire_id`` values in dataset order."""
         return self.metadata["repertoire_id"].to_numpy()
 
     @property
@@ -80,8 +116,8 @@ class Repertoires:
         return np.isfinite(self.X).all(axis=1) & np.isfinite(self.clonotypes) & (self.clonotypes > 0)
 
     def profile(self) -> np.ndarray:
-        """The features as QC, PCA and the variance analysis see them: each block's profile, e.g. the
-        manuscript's V-gene profile (log1p counts, L2-normalised)."""
+        """The features as QC, PCA and the variance analysis see them: each block's profile
+        (e.g. log1p counts, L2-normalised per repertoire for gene usage)."""
         parts = []
         for b in self.features:
             X, profile = self.X[:, self.block_of == b], FEATURE_BLOCKS[b].profile
@@ -99,7 +135,13 @@ class Repertoires:
     # --- 2. inspect -------------------------------------------------------------------------
 
     def overview(self) -> pl.DataFrame:
-        """Every metadata column: its kind, distinct and missing values, and a few examples."""
+        """Summarise every metadata column.
+
+        Returns:
+            Polars DataFrame with columns ``column``, ``kind`` (``"continuous"`` or
+            ``"categorical"``), ``dtype``, ``distinct``, ``nulls``, ``examples``, and
+            ``varies within patient``.
+        """
         md = self.metadata
         return pl.DataFrame([
             {
@@ -118,20 +160,63 @@ class Repertoires:
     # --- 3. clean up ------------------------------------------------------------------------
 
     def with_metadata(self, *exprs: pl.Expr, **named: pl.Expr) -> "Repertoires":
-        """Add or replace metadata columns, as polars `with_columns`."""
+        """Return a new ``Repertoires`` with added or transformed metadata columns.
+
+        Accepts the same positional and keyword Polars expressions as
+        ``polars.DataFrame.with_columns``.
+
+        Args:
+            *exprs: Polars expressions evaluated against ``self.metadata``.
+            **named: Named Polars expressions aliased to their keyword names.
+
+        Returns:
+            New ``Repertoires`` instance (does not mutate ``self``).
+        """
         return replace(self, metadata=self.metadata.with_columns(*exprs, **named))
 
     # --- 4. QC ------------------------------------------------------------------------------
 
     def qc(self, *, min_clonotypes: int = 1000, max_zero: int = 10, outlier_iqr: float = 3) -> QCResult:
+        """Flag low-depth, missing-gene, and atypical-profile repertoires.
+
+        Args:
+            min_clonotypes: Repertoires with fewer unique clonotypes are flagged ``"low depth"``
+                (hard failure).
+            max_zero: Repertoires with more than ``max_zero`` unobserved genes in gene-usage
+                blocks are flagged ``"missing genes"`` (hard failure).
+            outlier_iqr: Repertoires whose distance to the typical profile exceeds
+                ``Q3 + outlier_iqr * IQR`` are flagged ``"atypical profile"`` (advisory).
+
+        Returns:
+            ``QCResult`` with ``table``, ``failed``, ``atypical``, and ``flagged``.
+        """
         return flag_repertoires(self, min_clonotypes=min_clonotypes, max_zero=max_zero, outlier_iqr=outlier_iqr)
 
     # --- 5-6. variables and samples ---------------------------------------------------------
 
     def design(self, *, label: str, batch: Optional[str], other_technical: Sequence[str] = (),
                covariates: Sequence[str] = (), controls: Sequence[str] = (), exclude: Sequence[str] = (),
-               covariate_missing: str = "level", min_level_size: int = 5):
-        """Fix the variables and the samples. See `StudyDesign.build`."""
+               covariate_missing: str = "level", min_level_size: int = 5) -> StudyDesign:
+        """Fix variable roles and lock the analysed sample set for Stage 3 analyses.
+
+        Args:
+            label: Categorical metadata column representing the prediction target.
+            batch: Categorical metadata column representing the primary technical grouping, or
+                ``None`` if no batch variable is available.
+            other_technical: Additional technical metadata columns (e.g. ``["log10_clonotypes"]``).
+            covariates: Biological metadata columns (e.g. ``["age", "sex"]``).
+            controls: Negative-control metadata columns (``"random_control"`` is always added).
+            exclude: Repertoire IDs to exclude (typically ``qc.failed``).
+            covariate_missing: Handling of missing categorical covariates: ``"level"`` encodes
+                missing values as ``"unknown"``; ``"drop"`` excludes those repertoires from PCA
+                and variance analysis.
+            min_level_size: Categorical covariate/control levels with fewer than ``min_level_size``
+                repertoires are merged into ``"other"``.
+
+        Returns:
+            ``StudyDesign`` ready for ``balance()``, ``pca()``, ``variance()``, ``baseline()``,
+            ``within_batch()``, and ``shap()``.
+        """
         from .design import StudyDesign
 
         return StudyDesign.build(

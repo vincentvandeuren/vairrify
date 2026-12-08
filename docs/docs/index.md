@@ -4,28 +4,17 @@ Machine-learning models trained on adaptive immune receptor repertoires (AIRR-se
 accuracy by recognising technical variation, such as the sequencing batch, depth or library
 preparation, instead of the biology they are meant to learn: **shortcut learning**.
 
-vAIRRify audits a dataset for such shortcuts, before a model is trained or while its results are evaluated.
-
-It implements the analyses of the first part of *Disentangling Biological Signal from Technical Bias
-in Disease Diagnostics from Adaptive Immune Receptor Repertoires* (see [Citation](#citation)).
-
-We show for the Mal-ID training data (Zaslavsky et al.) that:
-
-- a random forest on simple repertoire properties
-  (such as reperertoire size, V/J gene frequency) predicted each disease
-  as well as, or better than, three published classifiers (Table 1)
-- Those classifiers performed worse within batches than across them, a sign of shortcut learning (Fig. 4)
-- They also transferred poorly to independent COVID-19, lupus and T1D cohorts
+vAIRRify audits an AIRR-seq dataset for technical and biological shortcuts — before a model is trained or while its results are evaluated. It works across receptor loci (e.g., TCR and BCR), arbitrary phenotype or disease labels, and multi-study or multi-batch designs.
 
 ## What it checks
 
-| Question | Analysis | Manuscript |
-|---|---|---|
-| Are the label and the (sequencing) batch tied together? | repertoires per batch and label, Cramér's V, mixed- vs single-label batches | Fig. S1 |
-| What drives variation in the repertoire properties? | PCA, PVCA, PERMANOVA | Fig. 2 |
-| Can simple repertoire properties predict the label? | random-forest baseline classifier | Table 1, Fig. 3A |
-| Which features carry it? | SHAP | Fig. 3B |
-| Does that signal hold once the batch is fixed? | within-batch evaluation | within-batch evaluation |
+| Question | Analysis |
+|---|---|
+| Are the label and the (sequencing) batch tied together? | Repertoires per batch and label, Cramér's V, mixed- vs. single-label batches |
+| What drives variation in the repertoire properties? | PCA, PVCA, PERMANOVA |
+| Can simple repertoire properties predict the label? | Random-forest baseline classifier |
+| Which features carry it? | SHAP feature attribution |
+| Does that signal hold once the batch is fixed? | Within-batch evaluation |
 
 ## Install
 
@@ -49,16 +38,23 @@ design.within_batch(base)            # ... also within mixed-label batches?
 
 ## Where next
 
-- [Installation](installation.md) and [Getting started](getting-started.md): from clonotype files to a first audit
-- [Concepts](concepts.md): shortcut learning, variable roles, feature blocks
-- [Walkthrough notebooks](walkthrough.md)
+- [Installation](installation.md): requirements and setup
+- [Workflow & getting started](guide/overview.md): interactive audit flowchart and walkthrough notebooks
+- [Concepts](concepts.md): shortcut learning, variable roles, feature blocks, and sample handling
+- [API reference](api/index.md): full function signatures, parameters, return types, and data formats
+- [Limitations](limitations.md): methodological caveats
 
-## Citation
+## Citation & reproducibility
+
+If you use vAIRRify in your work, please cite:
 
 Stadelmaier J.\*, Van Deuren V.\*, Greiff V., Kowarik M., Mariotti-Ferrandiz E., Minervina A. A.,
 Nahnsen S., Pogorelyy M. V., Rawat P., Sandve G. K., Semerci A., Stervbo U., Thomas P. G., Yaari G.,
 Gabernet G.§, Meysman P.§ *Disentangling Biological from Confounding Signals in Disease Diagnostics
-from Adaptive Immune Receptor Repertoires.* TODO: journal or preprint, year, DOI.
+from Adaptive Immune Receptor Repertoires.*
 (\* shared first authors, § shared senior authors)
+
+Code to reproduce the figures and analyses in the manuscript is maintained in a separate repository:
+[bmds-tue/airr_shortcut_learning](https://github.com/bmds-tue/airr_shortcut_learning).
 
 vAIRRify is MIT-licensed.

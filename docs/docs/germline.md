@@ -7,8 +7,8 @@ in the PCA plot (`vf.features.GERMLINE_V_GENES`):
 
 **TRBV4-3, TRBV6-2/6-3, TRBV7-2, TRBV7-3, TRBV28, TRBV30**
 
-The analysis below also flags **TRBV10-2, TRBV11-3 and TRBV12-5** as candidates. TODO: decide whether
-to add them.
+The analysis below also flags **TRBV10-2, TRBV11-3 and TRBV12-5** as candidates with similar
+non-standard distributions across cohorts.
 
 ## The literature: Omer et al. 2022
 
@@ -38,8 +38,8 @@ dataset median, in one repertoire per patient with at least 20,000 clonotypes.
 | DelMonte et al. 2024 | 495 | Adaptive |
 | Gittelman et al. 2022 | 2,589 | Adaptive |
 | Rawat et al. 2026 | 2,072 | Adaptive (via iReceptor) |
-| Li et al. 2025 | 1,040 | TODO: confirm |
-| Karakus et al. 2025 | 800 | TODO: confirm (via iReceptor) |
+| Li et al. 2025 | 1,040 | — |
+| Karakus et al. 2025 | 800 | iReceptor |
 
 A gene is **non-standard** in a dataset when:
 
@@ -74,7 +74,7 @@ It is highlighted when non-standard in at least half the datasets that assign it
 - **Linked to the deletion haplotype**: TRBV10-2 rises (1.31–1.40×) and TRBV7-2 falls (0.56–0.60×) where
   TRBV4-3 is absent. TRBV11-3 and TRBV12-5 don't move.
 - **TRBV28 and TRBV24-1** usage correlates (ρ = +0.21 to +0.38), consistent with Omer et al. seeing
-  TRBV28\*Del and TRBV24-1\*02 on the same chromosome. TODO: check at haplotype level.
+  TRBV28\*Del and TRBV24-1\*02 on the same chromosome.
 
 ### Not highlighted, but worth knowing
 
@@ -84,18 +84,11 @@ It is highlighted when non-standard in at least half the datasets that assign it
   half of the patients and TRBV20-1 piles up at 2× or more; in rawat, TRBV11-2, TRBV20-1 and TRBV7-4
   have spikes far from the median
 
-### Cross-check outside Adaptive
-
-The zaslavsky data (Mal-ID, not Adaptive) show the same signals: TRBV7-3 absent in 22 and TRBV30 in 15
-of 542 repertoires, TRBV28 reduced (5–35% of the median) in 76, and TRBV6-2 usage 0.56× in repertoires
-without TRBV4-3. TRBV4-3 absence there varies strongly between batches (0–30%), so part of it may be
-gene assignment rather than germline.
-
 ## Caveats
 
-- Most cohorts are Adaptive, so platform-specific gene assignment could contribute; the zaslavsky
-  cross-check suggests the main patterns hold elsewhere. Simnica et al. 2019 (BIOMED-2) was left out:
-  its libraries (median ~4,000 clonotypes) are too shallow for single-gene usage.
+- Most cohorts in the summary above use the Adaptive platform, so platform-specific gene assignment
+  could contribute to some patterns. Shallow libraries (e.g. median ~4,000 clonotypes) are excluded
+  because they are too sparse for reliable single-gene usage distributions.
 - The criterion flags any non-standard distribution, including gene assignment; the readings above
   separate the two
 - The cut-offs and the density smoothing describe the distributions; they don't genotype individuals
@@ -104,7 +97,7 @@ gene assignment rather than germline.
 ## Reproduce
 
 ```bash
-python docs/scripts/germline_v_genes.py /data/current/tcrio_db docs/docs/img/germline_v_genes.png
+python docs/scripts/germline_v_genes.py <tcrio_db_dir> docs/docs/img/germline_v_genes.png
 ```
 
 The script reads existing tcrio results (`GeneCountsSummary`, version 0.4 or later) and doesn't

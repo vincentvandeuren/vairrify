@@ -1,6 +1,8 @@
-# Overview
+# Workflow & getting started
 
-A vAIRRify audit follows three stages: **prepare the data**, **define the study design**, and run **unsupervised** and **supervised** confounder analyses on the locked sample set. Click any box in the diagram to jump to its explanation.
+A vAIRRify audit follows three stages: **1. Prepare data**, **2. Define study design**, and **3. Run unsupervised and supervised confounder analyses** on the locked sample set.
+
+Click any box in the flowchart below to jump straight to the corresponding section and plots in the walkthrough notebooks.
 
 <div class="vairrify-workflow">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 1032" style="width: 100%; height: auto; display: block;" role="img" aria-label="vAIRRify step-by-step workflow">
@@ -51,20 +53,20 @@ A vAIRRify audit follows three stages: **prepare the data**, **define the study 
   <rect class="vf-bg" x="0" y="0" width="680" height="1032" />
   <rect class="vf-group-prep" x="25" y="16" width="630" height="240" />
   <text class="vf-font vf-group-label" x="41" y="37">1. Prepare data</text>
-  <a href="../../getting-started/">
+  <a href="../../nbs/0_ingest_data/#1-data-ingestion">
     <rect class="vf-node" x="41" y="50" width="186" height="78" />
     <text class="vf-font vf-title" x="134" y="72" text-anchor="middle">Ingest</text>
     <text class="vf-mono vf-code" x="134" y="90" text-anchor="middle">tcrio · DatasetIngester</text>
     <text class="vf-font vf-sub" x="134" y="106" text-anchor="middle">standardise &amp; filter</text>
     <text class="vf-font vf-sub" x="134" y="120" text-anchor="middle">clonotype tables</text>
   </a>
-  <a href="../../getting-started/">
+  <a href="../../nbs/0_ingest_data/#2-adding-metadata">
     <rect class="vf-node" x="247" y="50" width="186" height="78" />
     <text class="vf-font vf-title" x="340" y="74" text-anchor="middle">Add metadata</text>
     <text class="vf-mono vf-code" x="340" y="94" text-anchor="middle">patient &amp; repertoire</text>
     <text class="vf-font vf-sub" x="340" y="113" text-anchor="middle">overview() · with_metadata()</text>
   </a>
-  <a href="../../getting-started/">
+  <a href="../../nbs/2_shortcut_learning/#0-setup-and-data-loading">
     <rect class="vf-node" x="453" y="50" width="186" height="78" />
     <text class="vf-font vf-title" x="546" y="74" text-anchor="middle">Select locus</text>
     <text class="vf-mono vf-code" x="546" y="94" text-anchor="middle">TRA · TRB · IGH · ...</text>
@@ -73,7 +75,7 @@ A vAIRRify audit follows three stages: **prepare the data**, **define the study 
   <line class="vf-arrow" x1="227" y1="89" x2="243" y2="89" marker-end="url(#vf-ah-gray)" />
   <line class="vf-arrow" x1="433" y1="89" x2="449" y2="89" marker-end="url(#vf-ah-gray)" />
   <path class="vf-arrow" d="M 546 128 L 546 144 L 134 144 L 134 156" marker-end="url(#vf-ah-gray)" />
-  <a href="../../getting-started/">
+  <a href="../../nbs/1_sample_overlap_and_contamination/">
     <rect class="vf-node-opt" x="41" y="160" width="186" height="80" />
     <rect class="vf-badge-opt" x="155" y="152" width="60" height="16" />
     <text class="vf-font vf-badge-opt-text" x="185" y="164" text-anchor="middle">optional</text>
@@ -81,14 +83,14 @@ A vAIRRify audit follows three stages: **prepare the data**, **define the study 
     <text class="vf-mono vf-code" x="134" y="205" text-anchor="middle">OverlapAnalyzer</text>
     <text class="vf-font vf-sub" x="134" y="224" text-anchor="middle">sample contamination</text>
   </a>
-  <a href="../../feature-blocks/">
+  <a href="../../nbs/2_shortcut_learning/#1-select-features">
     <rect class="vf-node" x="247" y="160" width="186" height="80" />
     <text class="vf-font vf-title" x="340" y="180" text-anchor="middle">Compute repertoire</text>
     <text class="vf-font vf-title" x="340" y="196" text-anchor="middle">properties</text>
     <text class="vf-mono vf-code" x="340" y="213" text-anchor="middle">reps = vf.load(...)</text>
     <text class="vf-font vf-sub" x="340" y="229" text-anchor="middle">V/J, VJ bias, VDJ, depth, HLA</text>
   </a>
-  <a href="../qc/">
+  <a href="../../nbs/2_shortcut_learning/#3-qc-repertoires-that-shouldnt-be-analysed">
     <rect class="vf-node" x="453" y="160" width="186" height="80" />
     <text class="vf-font vf-title" x="546" y="182" text-anchor="middle">Quality control (QC)</text>
     <text class="vf-mono vf-code" x="546" y="200" text-anchor="middle">qc = reps.qc()</text>
@@ -101,7 +103,7 @@ A vAIRRify audit follows three stages: **prepare the data**, **define the study 
   <text class="vf-mono vf-edge-label" x="366" y="278">exclude=qc.failed</text>
   <rect class="vf-group-design" x="25" y="293" width="630" height="176" />
   <text class="vf-font vf-group-label vf-group-label-design" x="41" y="314">2. Define study design</text>
-  <a href="../design/">
+  <a href="../../nbs/2_shortcut_learning/#4-design-assign-variables-and-covariates">
     <rect class="vf-node-design" x="41" y="327" width="598" height="128" />
     <text class="vf-mono vf-code-sm" x="340" y="347" text-anchor="middle">design = reps.design(label=..., batch=..., other_technical=[...], covariates=[...], controls=[...])</text>
     <rect class="vf-role-pill" x="55" y="358" width="180" height="34" />
@@ -127,21 +129,21 @@ A vAIRRify audit follows three stages: **prepare the data**, **define the study 
   <polygon class="vf-stage-arrow" points="333,473 347,473 347,487 358,487 340,502 322,487 333,487" />
   <rect class="vf-group-unsup" x="25" y="506" width="630" height="148" />
   <text class="vf-font vf-group-label vf-group-label-unsup" x="41" y="527">3a. Unsupervised confounder analysis</text>
-  <a href="../balance/">
+  <a href="../../nbs/2_shortcut_learning/#5-is-the-label-balanced-over-batches">
     <rect class="vf-node-unsup" x="41" y="540" width="190" height="98" />
     <text class="vf-font vf-title" x="136" y="564" text-anchor="middle">Balance over batches</text>
     <text class="vf-mono vf-code" x="136" y="584" text-anchor="middle">design.balance()</text>
     <text class="vf-font vf-sub" x="136" y="606" text-anchor="middle">Cramér's V · single- vs.</text>
     <text class="vf-font vf-sub" x="136" y="622" text-anchor="middle">mixed-label batches</text>
   </a>
-  <a href="../pca/">
+  <a href="../../nbs/2_shortcut_learning/#6-pca">
     <rect class="vf-node-unsup" x="245" y="540" width="190" height="98" />
     <text class="vf-font vf-title" x="340" y="564" text-anchor="middle">PCA &amp; loadings</text>
     <text class="vf-mono vf-code" x="340" y="584" text-anchor="middle">design.pca()</text>
     <text class="vf-font vf-sub" x="340" y="606" text-anchor="middle">Batch vs. label clusters ·</text>
     <text class="vf-font vf-sub" x="340" y="622" text-anchor="middle">block shares · germline V</text>
   </a>
-  <a href="../variance/">
+  <a href="../../nbs/2_shortcut_learning/#7-sources-of-variation">
     <rect class="vf-node-unsup" x="449" y="540" width="190" height="98" />
     <text class="vf-font vf-title" x="544" y="564" text-anchor="middle">Sources of variation</text>
     <text class="vf-mono vf-code" x="544" y="584" text-anchor="middle">design.variance()</text>
@@ -151,7 +153,7 @@ A vAIRRify audit follows three stages: **prepare the data**, **define the study 
   <polygon class="vf-stage-arrow" points="333,658 347,658 347,672 358,672 340,687 322,672 333,672" />
   <rect class="vf-group-sup" x="25" y="691" width="630" height="270" />
   <text class="vf-font vf-group-label vf-group-label-sup" x="41" y="712">3b. Supervised confounder analysis</text>
-  <a href="../baseline/">
+  <a href="../../nbs/2_shortcut_learning/#8-baseline-classifier-can-the-features-predict-the-label">
     <rect class="vf-node-sup" x="41" y="725" width="598" height="86" />
     <text class="vf-font vf-title" x="340" y="749" text-anchor="middle">Classification based on general repertoire properties</text>
     <text class="vf-mono vf-code" x="340" y="768" text-anchor="middle">base = design.baseline()</text>
@@ -162,14 +164,14 @@ A vAIRRify audit follows three stages: **prepare the data**, **define the study 
   <path class="vf-arrow-sup" d="M 340 833 L 495 833 L 495 851" marker-end="url(#vf-ah-orange)" />
   <rect class="vf-edge-label-bg-sup" x="346" y="814" width="34" height="16" />
   <text class="vf-mono vf-edge-label" x="363" y="826" text-anchor="middle">base</text>
-  <a href="../within-batch/">
+  <a href="../../nbs/2_shortcut_learning/#9-within-batch-evaluation-does-it-hold-once-the-batch-is-fixed">
     <rect class="vf-node-sup" x="41" y="855" width="288" height="90" />
     <text class="vf-font vf-title" x="185" y="879" text-anchor="middle">Within-batch evaluation</text>
     <text class="vf-mono vf-code" x="185" y="898" text-anchor="middle">design.within_batch(base)</text>
     <text class="vf-font vf-sub" x="185" y="918" text-anchor="middle">Does baseline AUC hold inside</text>
     <text class="vf-font vf-sub" x="185" y="933" text-anchor="middle">mixed-label batches?</text>
   </a>
-  <a href="../within-batch/">
+  <a href="../../nbs/2_shortcut_learning/#10-interpretability-driving-features-of-the-baseline-model">
     <rect class="vf-node-sup" x="351" y="855" width="288" height="90" />
     <text class="vf-font vf-title" x="495" y="879" text-anchor="middle">Feature attribution (SHAP)</text>
     <text class="vf-mono vf-code" x="495" y="898" text-anchor="middle">design.shap(base)</text>
@@ -177,6 +179,31 @@ A vAIRRify audit follows three stages: **prepare the data**, **define the study 
     <text class="vf-font vf-sub" x="495" y="933" text-anchor="middle">batch-coloured beeswarms</text>
   </a>
   <rect class="vf-node-footer" x="25" y="975" width="630" height="42" />
-  <text class="vf-font vf-sub" x="340" y="1000" text-anchor="middle">Every step returns a table and plot (<tspan class="vf-mono vf-code">vf.plots.*</tspan>) and exports via <tspan class="vf-mono vf-code">vf.save(...)</tspan>. Click any box for its guide.</text>
+  <text class="vf-font vf-sub" x="340" y="1000" text-anchor="middle">Every step returns a table and plot (<tspan class="vf-mono vf-code">vf.plots.*</tspan>) and exports via <tspan class="vf-mono vf-code">vf.save(...)</tspan>. Click any box to jump to its notebook section.</text>
 </svg>
 </div>
+
+## Walkthrough notebooks
+
+Read each notebook here with its rendered outputs and plots, or download it to run on your own data.
+
+| Stage | Notebook | Download | What it does | Needs |
+|---|---|---|---|---|
+| **Stage 1** | [0. Ingest the data](../nbs/0_ingest_data.ipynb) | [⬇ .ipynb](../download/0_ingest_data.ipynb){: download="0_ingest_data.ipynb" } | Standardise and filter clonotype tables and attach patient/repertoire metadata | Clonotype tables (AIRR, MiXCR, Adaptive, 10x, …), metadata |
+| **Stage 1 (optional)** | [1. Sample overlap and contamination](../nbs/1_sample_overlap_and_contamination.ipynb) | [⬇ .ipynb](../download/1_sample_overlap_and_contamination.ipynb){: download="1_sample_overlap_and_contamination.ipynb" } | Detect shared top clonotypes across repertoires to flag possible sample swaps or contamination | An ingested dataset |
+| **Stages 1–3** | [2. The vAIRRify audit](../nbs/2_shortcut_learning.ipynb) | [⬇ .ipynb](../download/2_shortcut_learning.ipynb){: download="2_shortcut_learning.ipynb" } | Full audit: feature loading, QC, study design, balance, PCA, variance, baseline classifier, within-batch evaluation, SHAP, and `vf.save(...)` | An ingested dataset |
+
+## Advanced examples
+
+The Stage 1–3 audit applied to other loci, datasets, labels, and feature combinations:
+
+| Notebook | Download | What changes |
+|---|---|---|
+| [B cells (IGH)](../nbs/2_shortcut_learning_bcr.ipynb) | [⬇ .ipynb](../download/2_shortcut_learning_bcr.ipynb){: download="2_shortcut_learning_bcr.ipynb" } | B-cell heavy chain (`IGH`) instead of `TRB`, using V and J genes |
+| [Another dataset and label](../nbs/2_shortcut_learning_vlasova.ipynb) | [⬇ .ipynb](../download/2_shortcut_learning_vlasova.ipynb){: download="2_shortcut_learning_vlasova.ipynb" } | `vlasova_2026` dataset with COVID status as the label and V genes, J genes, and depth combined |
+
+## Running a notebook locally
+
+1. Install vAIRRify (see [Installation](../installation.md)) and JupyterLab (`pip install jupyterlab`).
+2. Download a notebook above and open it with `jupyter lab`.
+3. Point the data path to your own dataset and adjust the locus, feature blocks, and design variables.

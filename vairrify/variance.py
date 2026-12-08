@@ -1,11 +1,12 @@
-"""Steps 8-9: what drives variation in the features?
+"""Unsupervised structure and variance analysis: what drives variation in the features?
 
-- PCA (manuscript Fig. 2B): the leading components, and the features that load most on them.
-- PVCA (Fig. 2A): variance components averaged over the leading PCs. Continuous variables are
-  binned for it, with the given edges or into equal-sized groups.
-- PERMANOVA: each variable's share of the total variation, alone and adjusted for all others.
-  A label that is large alone but small adjusted shows up mainly through what it is tied to,
-  usually the batch. Controls should sit near zero.
+- PCA: the leading components, and the features that load most on them.
+- PVCA: variance components averaged over the leading PCs (Python port of `pvca::pvcaBatchAssess`,
+  without `vsn2` normalisation). Continuous variables are binned with the given edges or into
+  equal-sized groups.
+- PERMANOVA: each variable's share of the total variation (`vegan::adonis2`), alone and adjusted
+  for all others. A label that is large alone but small adjusted shows up mainly through what it is
+  tied to, usually the batch. Controls should sit near zero.
 
 PCA and PVCA need at least two features. PVCA shares and PERMANOVA R² answer different questions
 and don't add up.
@@ -29,7 +30,20 @@ if TYPE_CHECKING:
 
 @dataclass(frozen=True, repr=False)
 class PCAResult(Result):
-    """`table`: each feature's block and loadings on PC1, PC2, ...; `scores` the repertoires' metadata and PCs."""
+    """Principal component loadings, repertoire scores, and per-block variance shares.
+
+    Attributes:
+        table: Polars DataFrame of feature loadings with columns ``feature``, ``block``,
+            ``PC1``, ``PC2``, ...
+        scores: Polars DataFrame joining the analysed repertoires' metadata with ``PC1``,
+            ``PC2``, ...
+        explained: 1D array of explained variance ratios per PC.
+        label: Target label column name.
+        batch: Primary batch column name, or ``None``.
+        block: Single feature block analysed, or ``None`` if all loaded blocks were combined.
+        block_totals: Mapping from block name to its share of total input variance.
+    """
+
     scores: pl.DataFrame
     explained: np.ndarray
     label: str
@@ -39,15 +53,24 @@ class PCAResult(Result):
 
     @property
     def block_shares(self) -> pl.DataFrame:
-        """Per block, its share of each PC's loadings (squared loadings; each PC's shares sum to 1). With
-        several blocks: which blocks drive a PC."""
+        """Per block, its share of each PC's squared loadings (each PC sums to 1)."""
         pcs = [c for c in self.table.columns if c.startswith("PC")]
         return self.table.group_by("block", maintain_order=True).agg((pl.col(pcs) ** 2).sum())
 
 
 @dataclass(frozen=True, repr=False)
 class VarianceResult(Result):
-    """`table`: per variable, its PVCA share and PERMANOVA R² alone / adjusted."""
+    """PVCA variance components and PERMANOVA R² per metadata variable.
+
+    Attributes:
+        table: Polars DataFrame with columns ``variable``, ``role``, ``kind``,
+            ``PVCA share`` (when > 1 feature), ``R² alone``, ``R² adjusted``, and ``p adjusted``.
+        pvca: Polars DataFrame of PVCA proportions with interaction terms summed (columns
+            ``effect``, ``proportion``, ``role``), or ``None`` for a single feature.
+        n_pcs: Number of PCs retained by PVCA, or ``None``.
+        model_r2: Total PERMANOVA R² explained by all variables jointly.
+    """
+
     pvca: Optional[pl.DataFrame]   # effect, proportion (interactions summed), role; None with a single feature
     n_pcs: Optional[int]
     model_r2: float

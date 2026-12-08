@@ -10,7 +10,14 @@ import polars as pl
 
 @dataclass(frozen=True)
 class Result:
-    """A step's result. Shows as its `table` in a notebook; the other fields feed the plots."""
+    """Base container returned by audit steps.
+
+    Displays as ``table`` in Jupyter notebooks; subclasses attach extra arrays and metadata
+    consumed by ``vairrify.plots``.
+
+    Attributes:
+        table: Primary Polars DataFrame summary of the step.
+    """
 
     table: pl.DataFrame
 
@@ -22,7 +29,19 @@ class Result:
 
 
 def save(out_dir: str | Path, **results: Result | pl.DataFrame) -> list[Path]:
-    """Write each result's table as `<name>.tsv`; e.g. `save(dir, qc=qc, baseline=base)`."""
+    """Export one or more step results or Polars DataFrames as TSV files.
+
+    List-typed columns are dropped before writing so every output is a flat tab-separated table
+    named ``<keyword>.tsv`` inside ``out_dir``.
+
+    Args:
+        out_dir: Destination directory (created if it does not exist).
+        **results: Keyword arguments mapping output stems to a ``Result`` or ``pl.DataFrame``,
+            e.g. ``vf.save("results/", qc=qc, variance=var, baseline=base)``.
+
+    Returns:
+        List of paths written.
+    """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []

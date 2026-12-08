@@ -29,6 +29,17 @@ FAILURES = ("low depth", "missing genes")
 
 @dataclass(frozen=True, repr=False)
 class QCResult(Result):
+    """Per-repertoire quality-control metrics and flags.
+
+    Attributes:
+        table: Polars DataFrame with columns ``repertoire_id``, ``clonotypes``, ``genes at zero``,
+            ``distance`` (RMS robust z-score to the typical profile), and ``flags``
+            (comma-separated combination of ``"low depth"``, ``"missing genes"``, and
+            ``"atypical profile"``), sorted by ``distance`` descending.
+        cutoff: Distance threshold above which a repertoire is flagged ``"atypical profile"``.
+        min_clonotypes: Depth threshold below which a repertoire is flagged ``"low depth"``.
+    """
+
     cutoff: float
     min_clonotypes: int
 
@@ -37,14 +48,17 @@ class QCResult(Result):
 
     @property
     def failed(self) -> list[str]:
+        """Repertoire IDs failing hard QC (``"low depth"`` or ``"missing genes"``). Pass to ``design(..., exclude=qc.failed)``."""
         return self._ids(pl.col("flags").str.contains("|".join(FAILURES)))
 
     @property
     def atypical(self) -> list[str]:
+        """Repertoire IDs flagged with an ``"atypical profile"`` (advisory; may reflect biology)."""
         return self._ids(pl.col("flags").str.contains("atypical"))
 
     @property
     def flagged(self) -> list[str]:
+        """All repertoire IDs with any QC flag (``failed`` union ``atypical``)."""
         return self._ids(pl.col("flags") != "")
 
 

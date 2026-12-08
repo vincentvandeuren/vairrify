@@ -1,14 +1,16 @@
-"""Steps 10-11: the baseline classifier, and whether its signal holds within batches.
+"""Supervised confounder analysis: baseline classifier, within-batch evaluation, and SHAP attribution.
 
-Baseline classifier (manuscript Table 1 / Fig. 3). A random forest predicts each label class against
-the rest from the features, scored out of fold. With `cv_column` the folds are the downstream
-model's own. Otherwise 3 random folds keep each patient's repertoires together and are stratified
-on batch x label (so every fold keeps each batch's label mix), repeated `cv_repeats` times and
-averaged. Batch levels (a positive control) and the controls (should sit at 0.5) are predicted too.
+Baseline classifier. A random forest (by default 400 trees, `max_features=0.05`, `max_depth=10`;
+pass `rf=` to override) predicts each label class against the rest from the features, scored out of
+fold (ROC AUC and average precision). Classes with fewer than `min_class_size` repertoires (or rest)
+are skipped. With `cv_column` the folds are the downstream model's own. Otherwise 3 random folds
+keep each patient's repertoires together and are stratified on batch x label (so every fold keeps
+each batch's label mix), repeated `cv_repeats` times and averaged. Batch levels (a positive control)
+and negative controls (which should sit near 0.5) are predicted too.
 
-Within batch. The manuscript's within-batch evaluation, applied to the baseline: per label class,
-the AUC with all batches combined next to the AUC judged inside the mixed-label batches that hold
-enough of both classes.
+Within-batch evaluation. Evaluates the baseline's out-of-fold scores per label class with all batches
+combined next to the AUC judged inside mixed-label batches that hold at least `min_group_class_size`
+repertoires of both the class and the rest.
 """
 
 from __future__ import annotations
@@ -32,12 +34,25 @@ ROLE_ORDER = {"label": 0, "technical": 1, "control": 2}
 
 
 def default_forest() -> RandomForestClassifier:
+    """Return the default random-forest classifier used by ``StudyDesign.baseline``.
+
+    Configured with ``n_estimators=400``, ``max_features=0.05``, ``max_depth=10``,
+    ``class_weight="balanced_subsample"``, ``random_state=42``, and ``n_jobs=-1``.
+    """
     return RandomForestClassifier(random_state=42, n_estimators=400, max_features=0.05, max_depth=10,
                                   n_jobs=-1, class_weight="balanced_subsample")
 
 
 @dataclass(frozen=True)
 class Fit:
+    """Out-of-fold predictions for a single ``(variable, class)`` binary baseline task.
+
+    Attributes:
+        y: Boolean ground-truth vector (``True`` for repertoires belonging to the class).
+        splits: List of ``(train_idx, test_idx)`` arrays from the first CV split.
+        scores: Out-of-fold predicted probabilities ``P(class)`` (averaged across CV repeats).
+    """
+
     y: np.ndarray        # is the class
     splits: list         # the (first) CV split
     scores: np.ndarray   # out-of-fold P(class)
@@ -45,7 +60,17 @@ class Fit:
 
 @dataclass(frozen=True, repr=False)
 class BaselineResult(Result):
-    """`table`: out-of-fold AUC and average precision per class."""
+    """Out-of-fold baseline classifier performance across label, batch, and control classes.
+
+    Attributes:
+        table: Polars DataFrame with columns ``variable``, ``role``, ``class``, ``n``,
+            ``positives``, ``auc`` (ROC AUC), and ``ap`` (average precision).
+        rows: Integer row positions in ``repertoires.metadata`` of the predicted repertoires.
+        fits: Mapping ``(variable, class) -> Fit`` holding per-repertoire out-of-fold scores.
+        rf: Classifier template used for cross-validation.
+        cv_column: Metadata column used for CV splits, or ``None`` for random patient-grouped folds.
+    """
+
     rows: np.ndarray                       # the repertoires predicted, as positions in repertoires.metadata
     fits: Mapping[tuple[str, str], Fit]    # (variable, class) -> fit
     rf: RandomForestClassifier
@@ -132,8 +157,23 @@ def within_batch(design: StudyDesign, base: BaselineResult, *, min_group_class_s
 
 @dataclass(frozen=True, repr=False)
 class ShapResult(Result):
-    """`table`: mean |SHAP| per feature over out-of-fold repertoires, largest first. The arrays hold the
-    per-repertoire detail for `plots.shap_beeswarm`: a row per repertoire, a column per `table` row."""
+    """Out-of-fold TreeSHAP feature importances and per-repertoire SHAP values for one label class.
+
+    Attributes:
+        table: Polars DataFrame of the top features with columns ``feature``, ``mean_abs_shap``,
+            ``value-SHAP correlation``, and ``association`` (``"positive"``, ``"negative"``, or
+            ``"none"``), sorted by ``mean_abs_shap`` descending.
+        label: Target label column name.
+        target: Explained label class.
+        auc: Out-of-fold ROC AUC of the explained class.
+        values: 2D array ``(n_repertoires, top)`` of out-of-fold SHAP values.
+        data: 2D array ``(n_repertoires, top)`` of raw feature values.
+        others: 1D array of summed SHAP values across all features outside ``table``.
+        n_others: Number of features summed in ``others``.
+        in_target: Boolean mask indicating membership in ``target``.
+        batch: 1D array of batch labels per repertoire, or ``None`` if no batch was set.
+    """
+
     label: str
     target: str
     auc: float
