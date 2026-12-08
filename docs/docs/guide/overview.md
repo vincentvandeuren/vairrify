@@ -187,11 +187,11 @@ Click any box in the flowchart below to jump straight to the corresponding secti
 
 Read each notebook here with its rendered outputs and plots, or download it to run on your own data.
 
-| Stage | Notebook | Download | What it does | Needs |
-|---|---|---|---|---|
-| **Stage 1** | [0. Ingest the data](../nbs/0_ingest_data.ipynb) | [⬇ .ipynb](../download/0_ingest_data.ipynb){: download="0_ingest_data.ipynb" } | Standardise and filter clonotype tables and attach patient/repertoire metadata | Clonotype tables (AIRR, MiXCR, Adaptive, 10x, …), metadata |
-| **Stage 1 (optional)** | [1. Sample overlap and contamination](../nbs/1_sample_overlap_and_contamination.ipynb) | [⬇ .ipynb](../download/1_sample_overlap_and_contamination.ipynb){: download="1_sample_overlap_and_contamination.ipynb" } | Detect shared top clonotypes across repertoires to flag possible sample swaps or contamination | An ingested dataset |
-| **Stages 1–3** | [2. The vAIRRify audit](../nbs/2_shortcut_learning.ipynb) | [⬇ .ipynb](../download/2_shortcut_learning.ipynb){: download="2_shortcut_learning.ipynb" } | Full audit: feature loading, QC, study design, balance, PCA, variance, baseline classifier, within-batch evaluation, SHAP, and `vf.save(...)` | An ingested dataset |
+| Notebook | Download | What it does | Needs |
+|---|---|---|---|
+| [0. Ingest the data](../nbs/0_ingest_data.ipynb) | [⬇ .ipynb](../download/0_ingest_data.ipynb){: download="0_ingest_data.ipynb" } | Standardise and filter clonotype tables and attach patient/repertoire metadata | Clonotype tables (AIRR, MiXCR, Adaptive, 10x, …), metadata |
+| [1. Sample overlap and contamination](../nbs/1_sample_overlap_and_contamination.ipynb) | [⬇ .ipynb](../download/1_sample_overlap_and_contamination.ipynb){: download="1_sample_overlap_and_contamination.ipynb" } | Detect shared top clonotypes across repertoires to flag possible sample swaps or contamination | An ingested dataset |
+| [2. The vAIRRify audit](../nbs/2_shortcut_learning.ipynb) | [⬇ .ipynb](../download/2_shortcut_learning.ipynb){: download="2_shortcut_learning.ipynb" } | Full audit: feature loading, QC, study design, balance, PCA, variance, baseline classifier, within-batch evaluation, SHAP, and `vf.save(...)` | An ingested dataset |
 
 ## Advanced examples
 

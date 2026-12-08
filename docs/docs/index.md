@@ -6,6 +6,8 @@ preparation, instead of the biology they are meant to learn: **shortcut learning
 
 vAIRRify audits an AIRR-seq dataset for technical and biological shortcuts — before a model is trained or while its results are evaluated. It works across receptor loci (e.g., TCR and BCR), arbitrary phenotype or disease labels, and multi-study or multi-batch designs.
 
+![Biological and technical factors shaping an observed immune receptor repertoire](img/bias_figure.svg)
+
 ## What it checks
 
 | Question | Analysis |
